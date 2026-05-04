@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP AI – Leaderboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.app--leaderboard {
+      background:
+        radial-gradient(circle at top, #020617 0, #000 45%, #000 100%),
+        radial-gradient(circle at bottom, #0b1120 0, #000 55%, #000 100%);
+      overflow-x: hidden;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148,163,184,0.15);
+    }
+
+    .leaderboard-table th {
+      color: #9ca3af;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .leaderboard-row {
+      transition: background 0.25s ease;
+    }
+
+    .leaderboard-row:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+    }
+
+    .user-highlight {
+      background: rgba(34,197,94,0.12);
+      border-left: 3px solid #22c55e;
+    }
+
+    .xp-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body class="app app--leaderboard fade-in">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar sidebar--global fade-in">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>Leaderboard</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-home.html" class="sidebar-link">📖 Passages</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link sidebar-link--active">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Leaderboard • XP Ranking</span>
+      </footer>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main main--with-sidebar fade-in">
+
+      <!-- TOPBAR -->
+      <header class="topbar fade-in">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">Leaderboard</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content fade-in">
+
+        <section class="card card--glass fade-in">
+          <h1>Your Ranking</h1>
+          <p class="muted">Your current position in the STEP AI system.</p>
+
+          <table class="leaderboard-table fade-in">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>User</th>
+                <th>Level</th>
+                <th>XP</th>
+              </tr>
+            </thead>
+
+            <tbody id="leaderboardBody">
+
+              <!-- User only -->
+              <tr class="leaderboard-row user-highlight">
+                <td><div class="rank-badge">—</div></td>
+                <td id="yourName">You</td>
+                <td id="yourLevel">1</td>
+                <td><span class="xp-pill" id="yourXP">0 XP</span></td>
+              </tr>
+
+            </tbody>
+          </table>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    (function () {
+      const name = localStorage.getItem('stepAI_name') || 'You';
+      const xp = parseInt(localStorage.getItem('stepAI_xp') || '0', 10);
+      const level = parseInt(localStorage.getItem('stepAI_level') || '1', 10);
+
+      document.getElementById('yourName').textContent = name;
+      document.getElementById('yourLevel').textContent = level;
+      document.getElementById('yourXP').textContent = xp + ' XP';
+    })();
+  </script>
+<script>
+  loadLeaderboard();
+</script>
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</body>
+</html>

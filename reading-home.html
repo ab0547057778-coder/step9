@@ -1,0 +1,130 @@
+<!-- reading-home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP AI – Reading Passages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="app app--reading">
+  <div class="app-shell">
+
+    <aside class="sidebar sidebar--global">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>Reading Passages</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Grammar Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-home.html" class="sidebar-link sidebar-link--active">📖 Passages</a>
+        <a href="grammar-progress.html" class="sidebar-link">📈 Progress</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+        <a href="about.html" class="sidebar-link">ℹ️ About</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Reading · Grammar Focus</span>
+      </footer>
+    </aside>
+
+    <main class="main main--with-sidebar">
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">Reading Passages</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <section class="card card--glass">
+          <h1>Reading Passages</h1>
+          <p class="muted">Select a passage to practice grammar‑based reading questions.</p>
+        </section>
+
+        <section class="grid grid--3">
+          <article class="card card--feature">
+            <h2>Passage 1</h2>
+            <p class="muted">Short passage about study habits and grammar practice.</p>
+            <ul class="feature-list">
+              <li>Difficulty: Easy</li>
+              <li>Questions: 5</li>
+            </ul>
+            <a href="passage-1.html" class="primary-btn small full">Start Passage 1</a>
+          </article>
+
+          <article class="card card--feature">
+            <h2>Passage 2</h2>
+            <p class="muted">Medium passage about exam strategies.</p>
+            <ul class="feature-list">
+              <li>Difficulty: Medium</li>
+              <li>Questions: 5</li>
+            </ul>
+            <a href="passage-2.html" class="secondary-btn small full">Start Passage 2</a>
+          </article>
+
+          <article class="card card--feature">
+            <h2>Passage 3</h2>
+            <p class="muted">Short passage about time management.</p>
+            <ul class="feature-list">
+              <li>Difficulty: Medium</li>
+              <li>Questions: 5</li>
+            </ul>
+            <a href="passage-3.html" class="secondary-btn small full">Start Passage 3</a>
+          </article>
+        </section>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</html>

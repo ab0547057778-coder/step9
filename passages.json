@@ -1,0 +1,470 @@
+{
+  "long": [
+    {
+      "id": "ibn-sina",
+      "title": "Ibn Sina (Avicenna)",
+      "passage": [
+        "(1) Husayn ibn Abdullah Ibn Sina is well known in the Arab world simply as Ibn Sina...",
+        "(2) Avicenna's life was extraordinarily exhausting...",
+        "(3) Avicenna wrote 100 treatises..."
+      ],
+      "questions": [
+        {
+          "q": "The word “proficient” in paragraph (1) is closest in meaning to:",
+          "options": ["Skilled", "Trained", "Dedicated", "Disciplined"],
+          "correct": 0
+        },
+        {
+          "q": "Why does the Western world use a different name for Ibn-Sina?",
+          "options": [
+            "They did NOT like Arabic names.",
+            "They did NOT want the world to know his nationality.",
+            "Names change when used by speakers of a different language.",
+            "He did NOT speak their language."
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Soon after Ibn Sina finished his study of medicine, he became the:",
+          "options": [
+            "manager of the Royal Library.",
+            "assistant of the Prime Minister.",
+            "teacher of the Ruler of Bukhara.",
+            "doctor for the Ruler of Bukhara."
+          ],
+          "correct": 3
+        },
+        {
+          "q": "According to Paragraph 3, Al Qanon fi Al Tibb consists of:",
+          "options": ["5 volumes.", "16 encyclopedias.", "21 chapters.", "100 treatises."],
+          "correct": 0
+        }
+      ]
+    },
+
+    {
+      "id": "nuclear-age",
+      "title": "The Nuclear Age",
+      "passage": [
+        "(1) The United States became the first and only nation to use atomic weapons...",
+        "(2) After spring 1945, with Japan in a weak position, the U.S. considered several ways to end the war..."
+      ],
+      "questions": [
+        {
+          "q": "The word “marked” in paragraph (1) is closest in meaning to:",
+          "options": ["Indicated", "Noticed", "Proved", "Defeated"],
+          "correct": 0
+        },
+        {
+          "q": "The word “assure” in paragraph (2) is closest in meaning to:",
+          "options": ["mark", "graduate", "declare", "swear"],
+          "correct": 3
+        }
+      ]
+    },
+
+    {
+      "id": "animal-testing",
+      "title": "Animal Testing",
+      "passage": [
+        "(1) Animal testing has been used for centuries...",
+        "(2) Many scientists believe it is necessary...",
+        "(3) Opponents of animal research argue...",
+        "(4) Some animals suffer during experiments..."
+      ],
+      "questions": [
+        {
+          "q": "What idea do the words “opponents of animal research” repeat?",
+          "options": [
+            "animal testing",
+            "treatment of animals",
+            "animal rights campaigners",
+            "medical research involving animals"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Which of the following does the writer say is a fact?",
+          "options": [
+            "Monkeys are the best animals for medical research.",
+            "Many new diseases are discovered each year.",
+            "Animal testing can be cruel.",
+            "Animal testing is necessary."
+          ],
+          "correct": 2
+        },
+        {
+          "q": "How is the writer’s view different from animal rights campaigners?",
+          "options": [
+            "She believes animal testing can be cruel.",
+            "He believes animal testing is inexpensive.",
+            "She believes monkeys are the best animals.",
+            "She believes animal testing is needed for new medicines."
+          ],
+          "correct": 3
+        },
+        {
+          "q": "What can we understand from the passage?",
+          "options": [
+            "If a drug works in monkeys, it works in humans.",
+            "Scientists test drugs for pets.",
+            "Most animal tests use rabbits or monkeys.",
+            "Some animals suffer during tests."
+          ],
+          "correct": 3
+        },
+        {
+          "q": "What can we understand from the passage?",
+          "options": [
+            "Many countries allow testing on animals.",
+            "Animal testing is banned in most countries.",
+            "Countries did more testing in the past."
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  ],
+
+  "medium": [
+    {
+      "id": "solar-system",
+      "title": "The Solar System",
+      "passage": [
+        "The Earth has many layers...",
+        "The crust is the outer layer...",
+        "The mantle and core form the inner structure..."
+      ],
+      "questions": [
+        {
+          "q": "What is one important idea related to the earth?",
+          "options": [
+            "It is the third planet",
+            "It is round in shape",
+            "It has many layers",
+            "It has asteroids around it"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "What is one important idea related to the earth’s mass?",
+          "options": ["Magma", "Mantle", "Vapor", "Iron"],
+          "correct": 3
+        },
+        {
+          "q": "What are two parts of the earth mentioned?",
+          "options": [
+            "core and mantle",
+            "ice and dust",
+            "iron and nickel",
+            "magma and crust"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "What is the main topic of the passage?",
+          "options": [
+            "The core of the earth.",
+            "The size of the earth.",
+            "The form of the earth.",
+            "The location of the earth."
+          ],
+          "correct": 2
+        }
+      ]
+    },
+
+    {
+      "id": "sickle-cell",
+      "title": "Sickle Cell Anemia",
+      "passage": [
+        "Sickle cell anemia affects people of different nationalities...",
+        "In addition, the disease can cause many complications..."
+      ],
+      "questions": [
+        {
+          "q": "What does paragraph 1 say about sickle cell anemia?",
+          "options": [
+            "It ONLY affects Africans.",
+            "People with it die quickly.",
+            "Parents give it to their children.",
+            "Different nationalities can get it."
+          ],
+          "correct": 3
+        },
+        {
+          "q": "How can an adult avoid getting sickle cell anemia?",
+          "options": [
+            "with a blood transfusion",
+            "by NOT taking antibiotics",
+            "it CAN’T be avoided",
+            "by exercising daily"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "Why does the writer use “in addition”?",
+          "options": [
+            "To show another result of the disease",
+            "To explain what happens to children",
+            "To explain what happens after infection",
+            "To show children differ from parents"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+
+    {
+      "id": "wildfires",
+      "title": "Wildfires in Washington",
+      "passage": [
+        "Wildfires in Hanford Reach caused major damage...",
+        "Damaged sagebrush allows cheat grass to grow...",
+        "Animals lose shelter and must move..."
+      ],
+      "questions": [
+        {
+          "q": "What happened because of wildfires at Hanford Reach?",
+          "options": [
+            "Sagebrush burned.",
+            "Workers became ill.",
+            "Many Jackrabbits died.",
+            "Fires became less frequent."
+          ],
+          "correct": 0
+        },
+        {
+          "q": "What is one negative effect of damaged sagebrush?",
+          "options": [
+            "It NEVER grows back.",
+            "Thousands of plants die.",
+            "Cheat grass grows in its place.",
+            "Animals move to a new environment."
+          ],
+          "correct": 2
+        },
+        {
+          "q": "The word “shelter” is closest in meaning to:",
+          "options": ["Danger", "Food", "Issue", "Protection"],
+          "correct": 3
+        },
+        {
+          "q": "The phrase “broken out” is closest in meaning to:",
+          "options": ["Spread", "Started", "Cracked", "Destroyed"],
+          "correct": 1
+        }
+      ]
+    },
+
+    {
+      "id": "weaving",
+      "title": "Weaving and Textiles",
+      "passage": [
+        "Most fabrics are created by weaving long threads...",
+        "Handcrafted products are often better quality..."
+      ],
+      "questions": [
+        {
+          "q": "The word 'function' is closest in meaning to:",
+          "options": ["part", "process", "routine", "relation"],
+          "correct": 1
+        },
+        {
+          "q": "How can people better appreciate fabrics?",
+          "options": [
+            "knowing the cost",
+            "knowing if handmade or machine‑made",
+            "knowing the effort required",
+            "knowing how they are mass‑produced"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+
+    {
+      "id": "keto-paleo",
+      "title": "Keto vs Paleo Diets",
+      "passage": [
+        "The Keto diet focuses on fats and low carbs...",
+        "The Paleo diet focuses on natural foods..."
+      ],
+      "questions": [
+        {
+          "q": "What do passages A and B say about sugar?",
+          "options": [
+            "Sugars from fruit and milk are allowed.",
+            "Only natural sugar sources are allowed.",
+            "Only raw honey and coconut sugar are allowed.",
+            "Sugars from dark chocolate are allowed."
+          ],
+          "correct": 1
+        },
+        {
+          "q": "What do both diets contain high amounts of?",
+          "options": [
+            "vitamins, minerals, and protein",
+            "meat and soya products",
+            "healthy fat and oils",
+            "natural sweeteners"
+          ],
+          "correct": 2
+        },
+        {
+          "q": "What reasons do people choose Paleo?",
+          "options": [
+            "using sugars for energy",
+            "eating natural foods and improving health",
+            "eating like early humans",
+            "protecting the environment"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "What is a secondary benefit of both diets?",
+          "options": [
+            "Reducing blood sugar",
+            "Increasing happiness",
+            "Changing how the body uses fat",
+            "Protecting the environment"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+
+    {
+      "id": "astronomy",
+      "title": "Early Astronomy",
+      "passage": [
+        "Ancient astronomers used tools like the Merkhet...",
+        "Babylonians and Chinese believed certain objects rotated..."
+      ],
+      "questions": [
+        {
+          "q": "Who used the Merkhet?",
+          "options": [
+            "Babylonian and Egyptian astronomers",
+            "Babylonian and Greek astronomers",
+            "Greek and Egyptian astronomers",
+            "Greek and Chinese astronomers"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "What two objects did Babylonians and Chinese believe rotated?",
+          "options": [
+            "The sun and the moon",
+            "The earth and the sun",
+            "The earth and the moon",
+            "The sun and Venus"
+          ],
+          "correct": 0
+        },
+        {
+          "q": "What did Gan De make in 364 BC?",
+          "options": [
+            "a star map and observations of Jupiter’s moons",
+            "a star catalogue and observations of five planets",
+            "observations of five planets and Jupiter’s moons",
+            "observations of Jupiter’s moons and a star catalogue"
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  ],
+
+  "short": [
+    {
+      "id": "octopus",
+      "title": "Octopus",
+      "passage": [
+        "An octopus has three hearts and can defend itself by hiding in the sand..."
+      ],
+      "questions": [
+        {
+          "q": "How many hearts does an octopus have?",
+          "options": ["one", "three", "six", "eight"],
+          "correct": 1
+        },
+        {
+          "q": "How can an octopus defend itself?",
+          "options": [
+            "fighting with claws",
+            "hiding in the sand",
+            "producing noise",
+            "biting with teeth"
+          ],
+          "correct": 1
+        },
+        {
+          "q": "What animal does an octopus look like when attacked?",
+          "options": ["snake", "shrimp", "shark", "dolphin"],
+          "correct": 0
+        }
+      ]
+    },
+
+    {
+      "id": "traffic-chart",
+      "title": "Traffic Congestion Chart",
+      "passage": [
+        "A chart comparing traffic congestion in major cities..."
+      ],
+      "questions": [
+        {
+          "q": "Which city has the worst traffic congestion?",
+          "options": ["Lodz", "Cairo", "Mumbai", "Bangkok"],
+          "correct": 3
+        },
+        {
+          "q": "Which city has the same congestion level as Lima?",
+          "options": ["Bogota", "Moscow", "New York", "New Delhi"],
+          "correct": 0
+        }
+      ]
+    },
+
+    {
+      "id": "uncle-ahmad",
+      "title": "Uncle Ahmad the Doctor",
+      "passage": [
+        "My uncle Ahmad is a physician. He helps people when they are sick..."
+      ],
+      "questions": [
+        {
+          "q": "This passage is about:",
+          "options": ["university teacher", "medical doctor", "patient", "nurse"],
+          "correct": 1
+        },
+        {
+          "q": "The word 'examine' is closest in meaning to:",
+          "options": ["talking", "looking", "listening", "questioning"],
+          "correct": 1
+        }
+      ]
+    },
+
+    {
+      "id": "adam-eric",
+      "title": "Adam and Eric",
+      "passage": [
+        "Adam is not as tall as Eric."
+      ],
+      "questions": [
+        {
+          "q": "The passage says that:",
+          "options": [
+            "Eric is taller",
+            "Eric is shorter",
+            "Adam is taller",
+            "Adam and Eric are short"
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  ]
+}

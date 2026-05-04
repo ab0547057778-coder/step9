@@ -1,0 +1,128 @@
+<!-- about.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+              <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP AI – About</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="app app--about">
+  <div class="app-shell">
+
+    <aside class="sidebar sidebar--global">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>About</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Grammar Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-home.html" class="sidebar-link">📖 Passages</a>
+        <a href="grammar-progress.html" class="sidebar-link">📈 Progress</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+        <a href="about.html" class="sidebar-link sidebar-link--active">ℹ️ About</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>About STEP AI</span>
+      </footer>
+    </aside>
+
+    <main class="main main--with-sidebar">
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">About This Platform</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <section class="card card--glass">
+          <h1>About STEP AI</h1>
+          <p class="muted">
+            STEP AI is a focused training environment built around grammar and reading performance for the STEP exam,
+            with an Ultra AMOLED interface and XP‑based progression.
+          </p>
+        </section>
+
+        <section class="grid grid--2">
+
+          <article class="card">
+            <h2>What This Platform Offers</h2>
+            <ul class="feature-list">
+              <li>Grammar‑only and reading‑based training</li>
+              <li>AI‑style questions and passages</li>
+              <li>XP + Level system for motivation</li>
+              <li>Ultra AMOLED design for clarity and comfort</li>
+              <li>Practice modes + quizzes + reading passages</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>Why It Works</h2>
+            <ul class="feature-list">
+              <li>Short, focused sessions improve retention</li>
+              <li>Immediate feedback boosts accuracy</li>
+              <li>Consistent repetition builds confidence</li>
+              <li>Clean UI reduces distraction</li>
+              <li>Everything stored locally for speed</li>
+            </ul>
+          </article>
+
+        </section>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</body>
+</html>

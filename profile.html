@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP AI – Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.app--profile {
+      background:
+        radial-gradient(circle at top, #020617 0, #000 45%, #000 100%),
+        radial-gradient(circle at bottom, #0b1120 0, #000 55%, #000 100%);
+      overflow-x: hidden;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar-big {
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb, #6366f1 40%, #0f172a 100%);
+      box-shadow:
+        0 0 0 2px rgba(148,163,184,0.4),
+        0 18px 40px rgba(15,23,42,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-glow {
+      position: absolute;
+      inset: -20%;
+      background: conic-gradient(from 180deg, rgba(96,165,250,0.2), rgba(129,140,248,0.7), rgba(34,197,94,0.4), rgba(96,165,250,0.2));
+      mix-blend-mode: screen;
+      opacity: 0.7;
+      animation: spinGlow 12s linear infinite;
+    }
+
+    @keyframes spinGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      position: absolute;
+      inset: 6px;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #f9fafb 0, #1f2937 55%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .xp-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #22c55e, #f97316);
+      transition: width 0.4s ease-out;
+    }
+
+    .section-title {
+      margin-top: 26px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .achievement-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.25);
+      text-align: center;
+    }
+
+    .achievement-icon {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body class="app app--profile fade-in">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar sidebar--global fade-in">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>Profile</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-home.html" class="sidebar-link">📖 Passages</a>
+        <a href="profile.html" class="sidebar-link sidebar-link--active">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Profile • XP System</span>
+      </footer>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main main--with-sidebar fade-in">
+
+      <!-- TOPBAR -->
+      <header class="topbar fade-in">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">User Profile</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content fade-in">
+
+        <!-- PROFILE HEADER -->
+        <section class="card card--glass fade-in">
+          <div class="profile-header">
+            <div class="avatar-big">
+              <div class="avatar-glow"></div>
+              <div class="avatar-inner">🧠</div>
+            </div>
+
+            <div>
+              <h1 id="profileName">Guest</h1>
+              <p class="muted">Active learner • Hybrid Ultra Mode</p>
+
+              <div class="xp-bar">
+                <div id="xpBarFill" class="xp-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-grid fade-in">
+          <div class="stat-card">
+            <div class="stat-label">Level</div>
+            <div class="stat-value" id="statLevel">1</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Total XP</div>
+            <div class="stat-value" id="statXP">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Accuracy</div>
+            <div class="stat-value" id="statAccuracy">—</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Streak</div>
+            <div class="stat-value" id="statStreak">0 days</div>
+          </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <h2 class="section-title fade-in">Achievements</h2>
+
+        <section class="achievements-grid fade-in">
+          <div class="achievement-card">
+            <div class="achievement-icon">⭐</div>
+            <div>First XP Earned</div>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">🔥</div>
+            <div>3‑Day Streak</div>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">⚡</div>
+            <div>Fast Answer</div>
+          </div>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    (function () {
+      const name = localStorage.getItem('stepAI_name') || 'Guest';
+      const xp = parseInt(localStorage.getItem('stepAI_xp') || '0', 10);
+      const level = parseInt(localStorage.getItem('stepAI_level') || '1', 10);
+
+      document.getElementById('profileName').textContent = name;
+      document.getElementById('statLevel').textContent = level;
+      document.getElementById('statXP').textContent = xp;
+
+      const needed = Math.round(100 * Math.pow(1.35, level - 1));
+      const percent = Math.min(100, Math.round((xp / needed) * 100));
+
+      document.getElementById('xpBarFill').style.width = percent + '%';
+
+      // streak
+      const streak = localStorage.getItem('stepAI_streak') || 0;
+      document.getElementById('statStreak').textContent = streak + ' days';
+    })();
+  </script>
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</body>
+</html>

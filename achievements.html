@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+
+  <title>STEP AI – Achievements</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.app--achievements {
+      background:
+        radial-gradient(circle at top, #020617 0, #000 45%, #000 100%),
+        radial-gradient(circle at bottom, #0b1120 0, #000 55%, #000 100%);
+      overflow-x: hidden;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .achievement-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.25);
+      text-align: center;
+      transition: transform 0.25s ease, background 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-4px);
+      background: rgba(15,23,42,0.95);
+    }
+
+    .achievement-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(96,165,250,0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .achievement-card:hover::before {
+      opacity: 1;
+    }
+
+    .achievement-icon {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .achievement-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .achievement-desc {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .badge-earned {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.4);
+      font-size: 0.75rem;
+      color: #22c55e;
+    }
+
+    .badge-earned-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34,197,94,0.9);
+    }
+  </style>
+</head>
+
+<body class="app app--achievements fade-in">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar sidebar--global fade-in">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>Achievements</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-home.html" class="sidebar-link">📖 Passages</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link sidebar-link--active">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Achievements • XP Rewards</span>
+      </footer>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main main--with-sidebar fade-in">
+
+      <!-- TOPBAR -->
+      <header class="topbar fade-in">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">Achievements</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content fade-in">
+
+        <section class="card card--glass fade-in">
+          <h1>Your Achievements</h1>
+          <p class="muted">Milestones you’ve unlocked through your learning journey.</p>
+
+          <div class="achievements-grid fade-in">
+
+            <div class="achievement-card">
+              <div class="achievement-icon">⭐</div>
+              <div class="achievement-title">First XP Earned</div>
+              <div class="achievement-desc">You earned your first experience points.</div>
+              <div class="badge-earned">
+                <span class="badge-earned-dot"></span>
+                Earned
+              </div>
+            </div>
+
+            <div class="achievement-card">
+              <div class="achievement-icon">🔥</div>
+              <div class="achievement-title">3‑Day Streak</div>
+              <div class="achievement-desc">You stayed consistent for 3 days.</div>
+              <div class="badge-earned">
+                <span class="badge-earned-dot"></span>
+                Earned
+              </div>
+            </div>
+
+            <div class="achievement-card">
+              <div class="achievement-icon">⚡</div>
+              <div class="achievement-title">Fast Answer</div>
+              <div class="achievement-desc">You answered a question very quickly.</div>
+              <div class="badge-earned">
+                <span class="badge-earned-dot"></span>
+                Earned
+              </div>
+            </div>
+
+            <div class="achievement-card">
+              <div class="achievement-icon">📘</div>
+              <div class="achievement-title">Grammar Starter</div>
+              <div class="achievement-desc">You completed your first grammar quiz.</div>
+            </div>
+
+            <div class="achievement-card">
+              <div class="achievement-icon">📖</div>
+              <div class="achievement-title">Reading Beginner</div>
+              <div class="achievement-desc">You finished your first reading passage.</div>
+            </div>
+
+            <div class="achievement-card">
+              <div class="achievement-icon">🏆</div>
+              <div class="achievement-title">Top 10%</div>
+              <div class="achievement-desc">You reached the top 10% on the leaderboard.</div>
+            </div>
+
+          </div>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</body>
+</html>

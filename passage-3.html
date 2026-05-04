@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>STEP AI – Long Passage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #020617, #000);
+      font-family: "Inter", sans-serif;
+      color: #e2e8f0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* PASSAGE CARD */
+    .passage-card {
+      background: rgba(15,23,42,0.75);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      margin-bottom: 30px;
+    }
+
+    .passage-title {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .passage-text {
+      max-height: 340px;
+      overflow-y: auto;
+      line-height: 1.75;
+      font-size: 1.05rem;
+      padding-right: 10px;
+    }
+
+    /* QUESTION CARD */
+    .question-card {
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .question-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+    }
+
+    .correct {
+      background: rgba(22,163,74,0.25) !important;
+      border-color: #22c55e !important;
+    }
+
+    .wrong {
+      background: rgba(239,68,68,0.25) !important;
+      border-color: #ef4444 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- PASSAGE -->
+    <div class="passage-card">
+      <div class="passage-title">Long Passage</div>
+
+      <div class="passage-text" id="passageText">
+        <!-- سيتم وضع نص القطعة هنا -->
+      </div>
+    </div>
+
+    <!-- QUESTIONS AREA -->
+    <div id="questionsArea"></div>
+
+  </div>
+
+<script>
+/* ============================
+   PASSAGE + QUESTIONS DATA
+============================ */
+
+const passageData = {
+  passage: `
+  <p><strong>(1)</strong> Husayn ibn Abdullah Ibn Sina is well known in the Arab world simply as Ibn Sina...</p>
+  <p><strong>(2)</strong> Avicenna's life was extraordinarily exhausting...</p>
+  <p><strong>(3)</strong> Avicenna wrote 100 treatises...</p>
+  `,
+
+  questions: [
+    {
+      q: "The word “proficient” in paragraph (1) is closest in meaning to:",
+      options: ["Skilled", "Trained", "Dedicated", "Disciplined"],
+      correct: 0
+    },
+    {
+      q: "Why does the Western world use a different name for Ibn-Sina?",
+      options: [
+        "They did NOT like Arabic names.",
+        "They did NOT want the world to know his nationality.",
+        "Names change when used by speakers of a different language.",
+        "He did NOT speak their language."
+      ],
+      correct: 2
+    },
+    {
+      q: "Soon after Ibn Sina finished his study of medicine, he became the:",
+      options: [
+        "manager of the Royal Library.",
+        "assistant of the Prime Minister.",
+        "teacher of the Ruler of Bukhara.",
+        "doctor for the Ruler of Bukhara."
+      ],
+      correct: 3
+    },
+    {
+      q: "According to Paragraph 3, Al Qanon fi Al Tibb consists of:",
+      options: ["5 volumes.", "16 encyclopedias.", "21 chapters.", "100 treatises."],
+      correct: 0
+    }
+  ]
+};
+
+/* ============================
+   RENDER PASSAGE
+============================ */
+
+document.getElementById("passageText").innerHTML = passageData.passage;
+
+/* ============================
+   RENDER QUESTIONS
+============================ */
+
+const questionsArea = document.getElementById("questionsArea");
+
+passageData.questions.forEach((item, index) => {
+  const block = document.createElement("div");
+  block.className = "question-card";
+
+  let html = `
+    <div class="question-label">${index + 1}. ${item.q}</div>
+  `;
+
+  item.options.forEach((opt, i) => {
+    html += `<button class="option-btn" onclick="selectAnswer(this, ${i}, ${item.correct})">${opt}</button>`;
+  });
+
+  block.innerHTML = html;
+  questionsArea.appendChild(block);
+});
+
+/* ============================
+   ANSWER LOGIC
+============================ */
+
+function selectAnswer(btn, chosen, correct) {
+  const parent = btn.parentElement;
+  const buttons = parent.querySelectorAll(".option-btn");
+
+  buttons.forEach(b => b.disabled = true);
+
+  if (chosen === correct) {
+    btn.classList.add("correct");
+  } else {
+    btn.classList.add("wrong");
+    buttons[correct].classList.add("correct");
+  }
+}
+</script>
+
+</body>
+</html>

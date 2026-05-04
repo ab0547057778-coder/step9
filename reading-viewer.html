@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>STEP AI – Passage Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #020617, #000);
+      font-family: "Inter", sans-serif;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.75);
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,0.25);
+      margin-bottom: 20px;
+      backdrop-filter: blur(16px);
+    }
+
+    .title {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .question {
+      margin-top: 20px;
+      padding: 18px;
+      background: rgba(15,23,42,0.85);
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .option {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+    }
+
+    .option:hover {
+      background: rgba(15,23,42,1);
+    }
+
+    .correct {
+      background: rgba(22,163,74,0.25) !important;
+      border-color: #22c55e !important;
+    }
+
+    .wrong {
+      background: rgba(239,68,68,0.25) !important;
+      border-color: #ef4444 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="passage"></div>
+  <div id="questions"></div>
+
+<script>
+async function loadPassage() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  const res = await fetch("passages.json");
+  const data = await res.json();
+
+  const all = [...data.long, ...data.medium, ...data.short];
+  const passage = all.find(p => p.id === id);
+
+  if (!passage) {
+    document.body.innerHTML = "<h1>Passage not found</h1>";
+    return;
+  }
+
+  renderPassage(passage);
+  renderQuestions(passage);
+}
+
+function renderPassage(p) {
+  const box = document.getElementById("passage");
+
+  let html = `<div class="card"><div class="title">${p.title}</div>`;
+
+  p.passage.forEach(par => {
+    html += `<p>${par}</p>`;
+  });
+
+  html += `</div>`;
+  box.innerHTML = html;
+}
+
+function renderQuestions(p) {
+  const box = document.getElementById("questions");
+
+  p.questions.forEach((q, index) => {
+    let html = `<div class="question"><div>${index + 1}. ${q.q}</div>`;
+
+    q.options.forEach((opt, i) => {
+      html += `<button class="option" onclick="checkAnswer(this, ${i}, ${q.correct})">${opt}</button>`;
+    });
+
+    html += `</div>`;
+    box.innerHTML += html;
+  });
+}
+
+function checkAnswer(btn, chosen, correct) {
+  const parent = btn.parentElement;
+  const buttons = parent.querySelectorAll(".option");
+
+  buttons.forEach(b => b.disabled = true);
+
+  if (chosen === correct) {
+    btn.classList.add("correct");
+    addXP(10);
+  } else {
+    btn.classList.add("wrong");
+    buttons[correct].classList.add("correct");
+  }
+}
+
+function addXP(amount) {
+  let xp = Number(localStorage.getItem("xp") || 0);
+  xp += amount;
+  localStorage.setItem("xp", xp);
+}
+
+loadPassage();
+</script>
+
+</body>
+</html>

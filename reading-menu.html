@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>STEP AI – Reading Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #020617, #000);
+      font-family: "Inter", sans-serif;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: rgba(15,23,42,0.8);
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      color: #94a3b8;
+    }
+
+    .list {
+      margin-top: 10px;
+    }
+
+    .item {
+      background: rgba(15,23,42,0.75);
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148,163,184,0.25);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .item:hover {
+      background: rgba(15,23,42,0.95);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Reading Passages</h1>
+
+  <input type="text" id="search" class="search-box" placeholder="Search for a passage...">
+
+  <div id="content"></div>
+
+<script>
+async function loadPassages() {
+  const res = await fetch("passages.json");
+  const data = await res.json();
+
+  renderSection("Long Passages", data.long);
+  renderSection("Medium Passages", data.medium);
+  renderSection("Short Passages", data.short);
+}
+
+function renderSection(title, items) {
+  const container = document.getElementById("content");
+
+  const section = document.createElement("div");
+  section.innerHTML = `<div class='section-title'>${title}</div>`;
+
+  const list = document.createElement("div");
+  list.className = "list";
+
+  items.forEach(p => {
+    const item = document.createElement("div");
+    item.className = "item";
+    item.textContent = p.title;
+    item.onclick = () => {
+      window.location.href = `reading-viewer.html?id=${p.id}`;
+    };
+    list.appendChild(item);
+  });
+
+  section.appendChild(list);
+  container.appendChild(section);
+}
+
+document.getElementById("search").addEventListener("input", function () {
+  const term = this.value.toLowerCase();
+  const items = document.querySelectorAll(".item");
+
+  items.forEach(i => {
+    i.style.display = i.textContent.toLowerCase().includes(term) ? "block" : "none";
+  });
+});
+
+loadPassages();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP AI – Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.app--settings {
+      background:
+        radial-gradient(circle at top, #020617 0, #000 45%, #000 100%),
+        radial-gradient(circle at bottom, #0b1120 0, #000 55%, #000 100%);
+      overflow-x: hidden;
+    }
+
+    .settings-section {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .settings-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .settings-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(148,163,184,0.15);
+    }
+
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+
+    .settings-label {
+      font-size: 0.95rem;
+    }
+
+    .toggle-btn {
+      width: 48px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.3);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .toggle-btn.active {
+      background: #22c55e;
+    }
+
+    .toggle-circle {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #fff;
+      transition: transform 0.25s ease;
+    }
+
+    .toggle-btn.active .toggle-circle {
+      transform: translateX(24px);
+    }
+
+    .select-input {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.3);
+      color: #e5e7eb;
+    }
+
+    .danger-zone {
+      margin-top: 26px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(127,29,29,0.25);
+      border: 1px solid rgba(239,68,68,0.4);
+    }
+
+    .danger-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ef4444;
+      margin-bottom: 10px;
+    }
+
+    .danger-btn {
+      background: rgba(239,68,68,0.2);
+      border: 1px solid rgba(239,68,68,0.5);
+      color: #ef4444;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .danger-btn:hover {
+      background: rgba(239,68,68,0.35);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .theme-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 0.9rem;
+    }
+
+    .theme-card:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-3px);
+    }
+
+    .theme-card.active {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34,197,94,0.6);
+    }
+  </style>
+</head>
+
+<body class="app app--settings fade-in">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar sidebar--global fade-in">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>Settings</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-home.html" class="sidebar-link">📖 Passages</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link sidebar-link--active">⚙️ Settings</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Settings • Preferences</span>
+      </footer>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main main--with-sidebar fade-in">
+
+      <!-- TOPBAR -->
+      <header class="topbar fade-in">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">Settings</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content fade-in">
+
+        <!-- GENERAL -->
+        <section class="settings-section fade-in">
+          <div class="settings-title">General</div>
+
+          <div class="settings-item">
+            <span class="settings-label">Sound Effects</span>
+            <div class="toggle-btn" id="toggleSound">
+              <div class="toggle-circle"></div>
+            </div>
+          </div>
+
+          <div class="settings-item">
+            <span class="settings-label">Animations</span>
+            <div class="toggle-btn" id="toggleAnimations">
+              <div class="toggle-circle"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- THEME -->
+        <section class="settings-section fade-in">
+          <div class="settings-title">Theme</div>
+
+          <div class="theme-grid">
+            <div class="theme-card" data-theme="ultra">Ultra AMOLED</div>
+            <div class="theme-card" data-theme="neon">Cyber Neon</div>
+            <div class="theme-card" data-theme="glass">Apple Glass</div>
+            <div class="theme-card" data-theme="purple">Royal Purple</div>
+            <div class="theme-card" data-theme="ocean">Ocean Blue</div>
+            <div class="theme-card" data-theme="emerald">Emerald Green</div>
+            <div class="theme-card" data-theme="sunset">Sunset Orange</div>
+            <div class="theme-card" data-theme="light">Light Mode Pro</div>
+          </div>
+        </section>
+
+        <!-- ACCOUNT -->
+        <section class="settings-section fade-in">
+          <div class="settings-title">Account</div>
+
+          <div class="settings-item">
+            <span class="settings-label">Display Name</span>
+            <input id="nameInput" class="select-input" placeholder="Enter name" />
+          </div>
+
+          <div class="settings-item">
+            <span class="settings-label">Reset XP</span>
+            <button id="resetXPBtn" class="secondary-btn small">Reset</button>
+          </div>
+        </section>
+
+        <!-- DANGER -->
+        <section class="danger-zone fade-in">
+          <div class="danger-title">Danger Zone</div>
+
+          <p class="muted" style="margin-bottom:10px;">
+            These actions cannot be undone. Proceed carefully.
+          </p>
+
+          <button id="resetAllBtn" class="danger-btn">Reset All Progress</button>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    // THEME ENGINE (front-end side, uses CSS variables)
+    const themes = {
+      ultra: {
+        "--bg-main": "#000000",
+        "--bg-card": "rgba(15,23,42,0.85)",
+        "--text-main": "#ffffff",
+        "--accent": "#6366f1"
+      },
+      neon: {
+        "--bg-main": "#020617",
+        "--bg-card": "rgba(0,255,255,0.08)",
+        "--text-main": "#e0faff",
+        "--accent": "#00eaff"
+      },
+      glass: {
+        "--bg-main": "#f5f5f7",
+        "--bg-card": "rgba(255,255,255,0.55)",
+        "--text-main": "#111111",
+        "--accent": "#007aff"
+      },
+      purple: {
+        "--bg-main": "#0a021f",
+        "--bg-card": "rgba(88,28,135,0.35)",
+        "--text-main": "#f3e8ff",
+        "--accent": "#a855f7"
+      },
+      ocean: {
+        "--bg-main": "#00111f",
+        "--bg-card": "rgba(14,165,233,0.25)",
+        "--text-main": "#dff6ff",
+        "--accent": "#38bdf8"
+      },
+      emerald: {
+        "--bg-main": "#00140c",
+        "--bg-card": "rgba(16,185,129,0.25)",
+        "--text-main": "#d1fae5",
+        "--accent": "#10b981"
+      },
+      sunset: {
+        "--bg-main": "#1f0a00",
+        "--bg-card": "rgba(251,146,60,0.25)",
+        "--text-main": "#fff4e6",
+        "--accent": "#fb923c"
+      },
+      light: {
+        "--bg-main": "#ffffff",
+        "--bg-card": "#f1f5f9",
+        "--text-main": "#111111",
+        "--accent": "#3b82f6"
+      }
+    };
+
+    function applyTheme(themeKey) {
+      const theme = themes[themeKey];
+      if (!theme) return;
+      Object.keys(theme).forEach(key => {
+        document.documentElement.style.setProperty(key, theme[key]);
+      });
+      localStorage.setItem("stepAI_theme", themeKey);
+      document.querySelectorAll(".theme-card").forEach(c => c.classList.remove("active"));
+      const activeCard = document.querySelector(`.theme-card[data-theme="${themeKey}"]`);
+      if (activeCard) activeCard.classList.add("active");
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem("stepAI_theme") || "ultra";
+      applyTheme(saved);
+    })();
+
+    // SETTINGS LOGIC
+    (function () {
+      const soundToggle = document.getElementById('toggleSound');
+      const animToggle = document.getElementById('toggleAnimations');
+      const nameInput = document.getElementById('nameInput');
+      const resetXPBtn = document.getElementById('resetXPBtn');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+
+      const soundEnabled = localStorage.getItem('stepAI_sound') !== 'off';
+      const animEnabled = localStorage.getItem('stepAI_anim') !== 'off';
+      const savedName = localStorage.getItem('stepAI_name') || 'Guest';
+
+      if (soundEnabled) soundToggle.classList.add('active');
+      if (animEnabled) animToggle.classList.add('active');
+      nameInput.value = savedName;
+
+      soundToggle.addEventListener('click', () => {
+        soundToggle.classList.toggle('active');
+        localStorage.setItem('stepAI_sound',
+          soundToggle.classList.contains('active') ? 'on' : 'off'
+        );
+      });
+
+      animToggle.addEventListener('click', () => {
+        animToggle.classList.toggle('active');
+        localStorage.setItem('stepAI_anim',
+          animToggle.classList.contains('active') ? 'on' : 'off'
+        );
+      });
+
+      nameInput.addEventListener('input', () => {
+        localStorage.setItem('stepAI_name', nameInput.value);
+      });
+
+      resetXPBtn.addEventListener('click', () => {
+        localStorage.setItem('stepAI_xp', '0');
+        alert('XP has been reset.');
+      });
+
+      resetAllBtn.addEventListener('click', () => {
+        localStorage.clear();
+        alert('All progress has been reset.');
+        location.reload();
+      });
+
+      document.querySelectorAll(".theme-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const theme = card.getAttribute("data-theme");
+          applyTheme(theme);
+        });
+      });
+    })();
+  </script>
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</body>
+</html>

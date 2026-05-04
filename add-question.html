@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Questions – STEP AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #000;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .download-btn {
+      background: #22c55e;
+      margin-top: 10px;
+    }
+
+    .download-btn:hover {
+      background: #16a34a;
+    }
+
+    .success {
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(34,197,94,0.2);
+      border-left: 4px solid #22c55e;
+      border-radius: 6px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>STEP AI – Add Questions</h1>
+
+  <div class="container">
+
+    <label>Question</label>
+    <textarea id="questionText" rows="2"></textarea>
+
+    <label>Option 1</label>
+    <input id="opt1" />
+
+    <label>Option 2</label>
+    <input id="opt2" />
+
+    <label>Option 3</label>
+    <input id="opt3" />
+
+    <label>Option 4</label>
+    <input id="opt4" />
+
+    <label>Correct Answer (1–4)</label>
+    <select id="correctIndex">
+      <option value="0">1</option>
+      <option value="1">2</option>
+      <option value="2">3</option>
+      <option value="3">4</option>
+    </select>
+
+    <label>Section</label>
+    <select id="section">
+      <option value="grammar">Grammar</option>
+      <option value="vocabulary">Vocabulary</option>
+      <option value="reading">Reading</option>
+    </select>
+
+    <label>Difficulty</label>
+    <select id="difficulty">
+      <option value="1">Level 1</option>
+      <option value="2">Level 2</option>
+      <option value="3">Level 3</option>
+    </select>
+
+    <label>Hint (optional)</label>
+    <input id="hint" />
+
+    <label>Passage (only for reading)</label>
+    <input id="passage" />
+
+    <button onclick="addQuestion()">Add Question</button>
+
+    <button class="download-btn" onclick="downloadJSON()">Download questions.json</button>
+
+    <div id="successBox" class="success">Question added successfully!</div>
+
+  </div>
+
+  <script>
+    let questions = JSON.parse(localStorage.getItem("stepAI_questions") || "[]");
+
+    function addQuestion() {
+      const q = {
+        id: "q" + (questions.length + 1),
+        question: document.getElementById("questionText").value,
+        options: [
+          document.getElementById("opt1").value,
+          document.getElementById("opt2").value,
+          document.getElementById("opt3").value,
+          document.getElementById("opt4").value
+        ],
+        correctIndex: parseInt(document.getElementById("correctIndex").value),
+        section: document.getElementById("section").value,
+        difficulty: parseInt(document.getElementById("difficulty").value),
+        xp: 6,
+        hint: document.getElementById("hint").value,
+        passage: document.getElementById("passage").value
+      };
+
+      questions.push(q);
+      localStorage.setItem("stepAI_questions", JSON.stringify(questions));
+
+      document.getElementById("successBox").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("successBox").style.display = "none";
+      }, 1500);
+
+      document.querySelectorAll("input, textarea").forEach(el => el.value = "");
+    }
+
+    function downloadJSON() {
+      const data = JSON.stringify(questions, null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "questions.json";
+      a.click();
+    }
+  </script>
+
+</body>
+</html>

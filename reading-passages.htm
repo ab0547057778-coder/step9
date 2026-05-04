@@ -1,0 +1,173 @@
+<!-- reading-passages.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP Grammar – Reading Passages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="app app--reading">
+  <div class="app-shell">
+
+    <aside class="sidebar sidebar--global">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP Grammar</h2>
+          <p>Reading Passages</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Grammar Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="reading-passages.html" class="sidebar-link sidebar-link--active">📖 Passages</a>
+        <a href="grammar-progress.html" class="sidebar-link">📈 Progress</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="leaderboard.html" class="sidebar-link">🏆 Leaderboard</a>
+        <a href="achievements.html" class="sidebar-link">🎖 Achievements</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+        <a href="about.html" class="sidebar-link">ℹ️ About</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Reading · Grammar Focus</span>
+      </footer>
+    </aside>
+
+    <main class="main main--with-sidebar">
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>Grammar</span></div>
+            <div class="brand-subtitle">Reading Passages</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <section class="card card--glass">
+          <h1>Reading Passages</h1>
+          <p class="muted">Read the passage below and answer the grammar‑based questions.</p>
+        </section>
+
+        <!-- PASSAGE -->
+        <section class="card passage-card">
+          <h2>Passage 1</h2>
+          <p class="muted">
+            Many students believe that improving their English grammar requires long hours of study, but this is not always true.
+            In fact, short and focused practice sessions can be more effective. When learners review a small number of rules
+            consistently, they tend to remember them better. This method also helps reduce stress, allowing students to build
+            confidence as they progress.
+          </p>
+        </section>
+
+        <!-- QUESTIONS -->
+        <section class="card">
+          <h2>Questions</h2>
+
+          <div class="passage-question">
+            <p>1. The word <strong>"them"</strong> in the passage refers to:</p>
+            <button class="option-btn">students</button>
+            <button class="option-btn">rules</button>
+            <button class="option-btn">hours</button>
+            <button class="option-btn">sessions</button>
+          </div>
+
+          <div class="passage-question">
+            <p>2. The sentence <strong>"this is not always true"</strong> refers to the idea that:</p>
+            <button class="option-btn">grammar is easy</button>
+            <button class="option-btn">long study is required</button>
+            <button class="option-btn">students enjoy grammar</button>
+            <button class="option-btn">practice is stressful</button>
+          </div>
+
+          <div class="passage-question">
+            <p>3. The word <strong>"effective"</strong> is closest in meaning to:</p>
+            <button class="option-btn">useful</button>
+            <button class="option-btn">boring</button>
+            <button class="option-btn">slow</button>
+            <button class="option-btn">difficult</button>
+          </div>
+
+          <div class="passage-question">
+            <p>4. The passage suggests that students remember rules better when they:</p>
+            <button class="option-btn">study for many hours</button>
+            <button class="option-btn">review a few rules often</button>
+            <button class="option-btn">avoid grammar practice</button>
+            <button class="option-btn">study only before exams</button>
+          </div>
+
+          <div class="passage-question">
+            <p>5. According to the passage, short sessions help students:</p>
+            <button class="option-btn">become stressed</button>
+            <button class="option-btn">lose confidence</button>
+            <button class="option-btn">build confidence</button>
+            <button class="option-btn">forget rules</button>
+          </div>
+
+        </section>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</body>
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+</script>
+
+</html>

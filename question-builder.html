@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+  <meta charset="UTF-8" />
+  <title>STEP AI – Question Builder PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #7c3aed;
+      --accent2: #3b82f6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #0f172a 60%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .wrapper { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    select, textarea, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    select:focus, textarea:focus, input:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.4);
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .btn {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .btn:active { transform: scale(0.95); }
+    .btn-danger {
+      background: #dc2626;
+    }
+    .list {
+      margin-top: 15px;
+      max-height: 350px;
+      overflow-y: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px;
+      background: rgba(255,255,255,0.03);
+    }
+    .item {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 8px;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .item span { font-size: 0.85rem; }
+    .delete-btn {
+      background: #ef4444;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      font-size: 0.75rem;
+    }
+    .code-output {
+      width: 100%;
+      height: 350px;
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(0,0,0,0.4);
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- LEFT SIDE -->
+  <div class="card">
+    <h1>STEP <span>AI</span></h1>
+    <p>Advanced Question Builder</p>
+
+    <label>Section</label>
+    <select id="section">
+      <option value="grammar">Grammar</option>
+      <option value="reading">Reading</option>
+    </select>
+
+    <label>Question</label>
+    <textarea id="question"></textarea>
+
+    <label>Options</label>
+    <input id="opt1" placeholder="Option 1" />
+    <input id="opt2" placeholder="Option 2" />
+    <input id="opt3" placeholder="Option 3" />
+    <input id="opt4" placeholder="Option 4" />
+
+    <label>Correct Answer (0–3)</label>
+    <input id="answer" type="number" min="0" max="3" value="0" />
+
+    <button class="btn" id="add">Add Question</button>
+    <button class="btn-danger btn" id="clear">Delete All</button>
+
+    <div class="list" id="list"></div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="card">
+    <h3>Generated Code</h3>
+    <textarea id="output" class="code-output" readonly></textarea>
+
+    <button class="btn" id="copy">Copy Code</button>
+    <button class="btn" id="download">Download JSON</button>
+    <input type="file" id="import" style="margin-top:10px;" />
+  </div>
+
+</div>
+
+<script>
+  let questions = JSON.parse(localStorage.getItem("step_ai_questions") || "[]");
+
+  const section = document.getElementById("section");
+  const question = document.getElementById("question");
+  const opt1 = document.getElementById("opt1");
+  const opt2 = document.getElementById("opt2");
+  const opt3 = document.getElementById("opt3");
+  const opt4 = document.getElementById("opt4");
+  const answer = document.getElementById("answer");
+
+  const list = document.getElementById("list");
+  const output = document.getElementById("output");
+
+  function save() {
+    localStorage.setItem("step_ai_questions", JSON.stringify(questions));
+  }
+
+  function render() {
+    list.innerHTML = "";
+    questions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <span>#${i+1} • ${q.section.toUpperCase()}</span>
+        <button class="delete-btn" onclick="removeQ(${i})">Delete</button>
+      `;
+      list.appendChild(div);
+    });
+
+    output.value = "const DEFAULT_QUESTIONS = " + JSON.stringify(questions, null, 2) + ";";
+    save();
+  }
+
+  function removeQ(i) {
+    questions.splice(i, 1);
+    render();
+  }
+
+  document.getElementById("add").onclick = () => {
+    if (!question.value.trim()) return alert("Enter a question");
+
+    questions.push({
+      section: section.value,
+      question: question.value.trim(),
+      options: [opt1.value, opt2.value, opt3.value, opt4.value],
+      answer: Number(answer.value)
+    });
+
+    question.value = opt1.value = opt2.value = opt3.value = opt4.value = "";
+    answer.value = 0;
+
+    render();
+  };
+
+  document.getElementById("clear").onclick = () => {
+    if (confirm("Delete ALL questions?")) {
+      questions = [];
+      render();
+    }
+  };
+
+  document.getElementById("copy").onclick = () => {
+    output.select();
+    document.execCommand("copy");
+    alert("Copied!");
+  };
+
+  document.getElementById("download").onclick = () => {
+    const blob = new Blob([JSON.stringify(questions, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "questions.json";
+    a.click();
+  };
+
+  document.getElementById("import").onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      questions = JSON.parse(reader.result);
+      render();
+    };
+    reader.readAsText(file);
+  };
+
+  render();
+</script>
+
+</body>
+</html>

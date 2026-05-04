@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>STEP AI – Medium Passage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #020617, #000);
+      font-family: "Inter", sans-serif;
+      color: #e2e8f0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    /* PASSAGE CARD */
+    .passage-card {
+      background: rgba(15,23,42,0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+      margin-bottom: 26px;
+    }
+
+    .passage-title {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+
+    .passage-text {
+      line-height: 1.7;
+      font-size: 1.03rem;
+    }
+
+    /* QUESTION CARD */
+    .question-card {
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+
+    .question-label {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+    }
+
+    .correct {
+      background: rgba(22,163,74,0.25) !important;
+      border-color: #22c55e !important;
+    }
+
+    .wrong {
+      background: rgba(239,68,68,0.25) !important;
+      border-color: #ef4444 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- PASSAGE -->
+    <div class="passage-card">
+      <div class="passage-title">Medium Passage</div>
+
+      <div class="passage-text" id="passageText">
+        <!-- سيتم وضع نص القطعة هنا -->
+      </div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div id="questionsArea"></div>
+
+  </div>
+
+<script>
+/* ============================
+   PASSAGE + QUESTIONS DATA
+============================ */
+
+const passageData = {
+  passage: `
+  <p>The Earth has many layers. The crust is the outer layer, followed by the mantle, and then the core...</p>
+  `,
+
+  questions: [
+    {
+      q: "What is one important idea related to the earth that the author mentions?",
+      options: [
+        "It is the third planet",
+        "It is round in shape",
+        "It has many layers",
+        "It has asteroids around it"
+      ],
+      correct: 2
+    },
+    {
+      q: "What is one important idea related to the earth’s mass that the writer mentions?",
+      options: ["Magma", "Mantle", "Vapor", "Iron"],
+      correct: 3
+    },
+    {
+      q: "What are two parts of the earth that the writer mentions?",
+      options: [
+        "core and mantle",
+        "ice and dust",
+        "iron and nickel",
+        "magma and crust"
+      ],
+      correct: 0
+    }
+  ]
+};
+
+/* ============================
+   RENDER PASSAGE
+============================ */
+
+document.getElementById("passageText").innerHTML = passageData.passage;
+
+/* ============================
+   RENDER QUESTIONS
+============================ */
+
+const questionsArea = document.getElementById("questionsArea");
+
+passageData.questions.forEach((item, index) => {
+  const block = document.createElement("div");
+  block.className = "question-card";
+
+  let html = `
+    <div class="question-label">${index + 1}. ${item.q}</div>
+  `;
+
+  item.options.forEach((opt, i) => {
+    html += `<button class="option-btn" onclick="selectAnswer(this, ${i}, ${item.correct})">${opt}</button>`;
+  });
+
+  block.innerHTML = html;
+  questionsArea.appendChild(block);
+});
+
+/* ============================
+   ANSWER LOGIC
+============================ */
+
+function selectAnswer(btn, chosen, correct) {
+  const parent = btn.parentElement;
+  const buttons = parent.querySelectorAll(".option-btn");
+
+  buttons.forEach(b => b.disabled = true);
+
+  if (chosen === correct) {
+    btn.classList.add("correct");
+  } else {
+    btn.classList.add("wrong");
+    buttons[correct].classList.add("correct");
+  }
+}
+</script>
+
+</body>
+</html>

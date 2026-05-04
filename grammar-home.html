@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>STEP AI – Grammar Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-primary: #030712;
+  --bg-secondary: #0f172a;
+  --bg-card: rgba(15, 23, 42, 0.75);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-hover: rgba(255, 255, 255, 0.15);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --accent-secondary: #818cf8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(56, 189, 248, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(129, 140, 248, 0.06), transparent);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse { 0% { opacity: 0.8; } 100% { opacity: 1; } }
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.sidebar.collapsed { width: var(--sidebar-collapsed); }
+
+.sidebar-header {
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.sidebar-logo-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.sidebar-header p {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .sidebar-header h2,
+.sidebar.collapsed .sidebar-header p,
+.sidebar.collapsed .sidebar-footer span,
+.sidebar.collapsed .sidebar-link span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  white-space: nowrap;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
+  border-radius: 0 3px 3px 0;
+  transition: var(--transition);
+}
+
+.sidebar-link:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+.sidebar-link:hover::before { height: 60%; }
+
+.sidebar-link--active {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), transparent);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.sidebar-link--active::before { height: 60%; }
+
+.sidebar-link .icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-glass);
+  text-align: center;
+}
+
+.sidebar-footer span {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ===== SIDEBAR TOGGLE ===== */
+.sidebar-toggle {
+  position: fixed;
+  top: 20px;
+  left: calc(var(--sidebar-width) + 16px);
+  z-index: 101;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.sidebar-toggle:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  border-color: var(--border-glass-hover);
+}
+
+.sidebar.collapsed ~ .sidebar-toggle { left: calc(var(--sidebar-collapsed) + 16px); }
+
+/* ===== MAIN ===== */
+.main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: var(--transition);
+  padding: 24px 32px;
+}
+
+.sidebar.collapsed ~ .main { margin-left: var(--sidebar-collapsed); }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-title span {
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info { text-align: right; }
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.user-meta span:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.user-meta span:last-child {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-glass-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== CONTENT ===== */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-glass-hover);
+  box-shadow: var(--shadow-glow), var(--shadow);
+}
+
+.card--glass {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(129, 140, 248, 0.03));
+  border: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.card--glass h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card--glass .muted {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ===== FEATURE CARDS ===== */
+.card--feature {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card--feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.card--feature:hover::before { opacity: 1; }
+
+.card--feature h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card--feature .muted {
+  color: var(--text-secondary);
+  font-size: 14px;
+  flex: 1;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+/* ===== BUTTONS ===== */
+.primary-btn, .secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  color: #000;
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.4);
+}
+
+.secondary-btn {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-glass-hover);
+  transform: translateY(-2px);
+}
+
+.full { width: 100%; }
+
+/* ===== TOPIC CARDS ===== */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.topic-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.topic-card:hover {
+  border-color: var(--border-glass-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow), var(--shadow);
+}
+
+.topic-card .topic-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.topic-card .topic-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.topic-card .topic-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.topic-card .topic-progress {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.topic-card .progress-bar-bg {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.topic-card .progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* ===== STATS ROW ===== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--border-glass-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stat-card .stat-value.accent { color: var(--accent); }
+.stat-card .stat-value.success { color: var(--success); }
+.stat-card .stat-value.warning { color: var(--warning); }
+.stat-card .stat-value.danger { color: var(--danger); }
+
+/* ===== DIFFICULTY BADGES ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge--easy {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge--medium {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.badge--hard {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .sidebar.visible { transform: translateX(0); }
+  .sidebar.collapsed { transform: translateX(-100%); }
+  .main {
+    margin-left: 0 !important;
+    padding: 16px;
+  }
+  .sidebar-toggle {
+    left: 16px !important;
+    top: 16px;
+  }
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .topbar {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-glass-hover); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeInUp 0.6s ease forwards; }
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+.stagger-5 { animation-delay: 0.5s; opacity: 0; }
+.stagger-6 { animation-delay: 0.6s; opacity: 0; }
+
+/* ===== MOBILE OVERLAY ===== */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  backdrop-filter: blur(4px);
+}
+
+.mobile-overlay.active { display: block; }
+
+@media (max-width: 768px) {
+  .mobile-overlay.active { display: block; }
+}
+</style>
+<base target="_blank">
+</head>
+
+<body class="app app--grammar sidebar-hidden fade-in">
+
+  <!-- Particles Background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR TOGGLE -->
+  <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-dot">🧠</div>
+      <div>
+        <h2>STEP AI</h2>
+        <p>Grammar Hub</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="grammar-home.html" class="sidebar-link sidebar-link--active">
+        <span class="icon">📘</span>
+        <span>Grammar</span>
+      </a>
+      <a href="grammar-quiz.html" class="sidebar-link">
+        <span class="icon">📝</span>
+        <span>Quiz</span>
+      </a>
+      <a href="grammar-practice.html" class="sidebar-link">
+        <span class="icon">🧠</span>
+        <span>Practice</span>
+      </a>
+      <a href="reading-home.html" class="sidebar-link">
+        <span class="icon">📖</span>
+        <span>Passages</span>
+      </a>
+      <a href="grammar-progress.html" class="sidebar-link">
+        <span class="icon">📈</span>
+        <span>Progress</span>
+      </a>
+      <a href="profile.html" class="sidebar-link">
+        <span class="icon">👤</span>
+        <span>Profile</span>
+      </a>
+      <a href="leaderboard.html" class="sidebar-link">
+        <span class="icon">🏆</span>
+        <span>Leaderboard</span>
+      </a>
+      <a href="achievements.html" class="sidebar-link">
+        <span class="icon">🎖️</span>
+        <span>Achievements</span>
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <span class="icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <footer class="sidebar-footer">
+      <span>Grammar Center V3</span>
+    </footer>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="brand-title">STEP <span>AI</span></div>
+          <div class="brand-subtitle">Grammar Hub</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-info">
+          <div class="user-name" id="displayName">Guest</div>
+          <div class="user-meta">
+            <span id="levelLabel">LVL 1</span> ·
+            <span id="xpLabel">0 XP</span>
+          </div>
+        </div>
+        <a href="settings.html" class="icon-btn" title="Settings">⚙️</a>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="content">
+
+      <!-- HERO -->
+      <section class="card card--glass fade-in">
+        <h1>Grammar Hub</h1>
+        <p class="muted">Master STEP grammar with 170+ questions, adaptive practice, and real-time progress tracking.</p>
+      </section>
+
+      <!-- GRAMMAR STATS -->
+      <section class="stats-row">
+        <div class="stat-card fade-in stagger-1">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value accent" id="statTotalQ">170</div>
+        </div>
+        <div class="stat-card fade-in stagger-2">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value success" id="statCompleted">0</div>
+        </div>
+        <div class="stat-card fade-in stagger-3">
+          <div class="stat-label">Grammar Accuracy</div>
+          <div class="stat-value warning" id="statGrammarAcc">0%</div>
+        </div>
+        <div class="stat-card fade-in stagger-4">
+          <div class="stat-label">Topics Mastered</div>
+          <div class="stat-value danger" id="statTopics">0 / 12</div>
+        </div>
+      </section>
+
+      <!-- MAIN ACTIONS -->
+      <section class="grid grid--3">
+
+        <article class="card card--feature fade-in stagger-1">
+          <div class="card-icon">📝</div>
+          <h2>Quick Quiz</h2>
+          <p class="muted">Jump into a fast grammar test with random questions from all topics. Perfect for daily practice.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;">
+            <span class="badge badge--easy">Easy</span>
+            <span class="badge badge--medium">Medium</span>
+            <span class="badge badge--hard">Hard</span>
+          </div>
+          <a href="grammar-quiz.html" class="primary-btn full">Start Quiz</a>
+        </article>
+
+        <article class="card card--feature fade-in stagger-2">
+          <div class="card-icon">🎯</div>
+          <h2>Practice Mode</h2>
+          <p class="muted">Train specific grammar topics. Focus on your weak areas with targeted exercises.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;">
+            <span class="badge badge--easy">Adaptive</span>
+            <span class="badge badge--medium">Focused</span>
+          </div>
+          <a href="grammar-practice.html" class="secondary-btn full">Practice</a>
+        </article>
+
+        <article class="card card--feature fade-in stagger-3">
+          <div class="card-icon">📊</div>
+          <h2>Progress Tracker</h2>
+          <p class="muted">Visualize your improvement over time. See which topics need more attention.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;">
+            <span class="badge badge--easy">Charts</span>
+            <span class="badge badge--hard">Insights</span>
+          </div>
+          <a href="grammar-progress.html" class="secondary-btn full">View Progress</a>
+        </article>
+
+      </section>
+
+      <!-- GRAMMAR TOPICS -->
+      <section class="card fade-in stagger-2">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-size: 20px; font-weight: 700;">📚 Grammar Topics</h3>
+          <span style="font-size: 13px; color: var(--text-muted);">12 topics · 170 questions</span>
+        </div>
+        <div class="topic-grid" id="topicGrid">
+          <!-- Topics will be generated by JS -->
+        </div>
+      </section>
+
+      <!-- TIPS & TRICKS -->
+      <section class="grid grid--2">
+        <div class="card fade-in stagger-3">
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">💡 Grammar Tips</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--bg-glass); border-radius: var(--radius-sm); border: 1px solid var(--border-glass);">
+              <span style="font-size: 20px;">⏰</span>
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">Time Management</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">You have 30 seconds per question. Don't rush, but keep an eye on the timer.</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--bg-glass); border-radius: var(--radius-sm); border: 1px solid var(--border-glass);">
+              <span style="font-size: 20px;">🔥</span>
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">Combo System</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Answer correctly in a row to build combos and earn bonus XP.</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--bg-glass); border-radius: var(--radius-sm); border: 1px solid var(--border-glass);">
+              <span style="font-size: 20px;">🎯</span>
+              <div>
+                <div style="font-weight: 600; font-size: 14px;">Focus on Weak Areas</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Use Practice Mode to target topics where your accuracy is below 70%.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in stagger-4">
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">🏆 Leaderboard Preview</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;" id="leaderboardPreview">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), transparent); border-radius: var(--radius-sm); border: 1px solid rgba(251, 191, 36, 0.2);">
+              <span style="font-size: 20px;">🥇</span>
+              <div style="flex: 1;">
+                <div style="font-weight: 600; font-size: 14px;">Ahmed K.</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Level 12 · Grammar Master</div>
+              </div>
+              <div style="font-weight: 700; color: var(--warning);">2,450 XP</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--bg-glass); border-radius: var(--radius-sm); border: 1px solid var(--border-glass);">
+              <span style="font-size: 20px;">🥈</span>
+              <div style="flex: 1;">
+                <div style="font-weight: 600; font-size: 14px;">Sara M.</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Level 10 · Grammar Pro</div>
+              </div>
+              <div style="font-weight: 700; color: var(--text-secondary);">2,180 XP</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--bg-glass); border-radius: var(--radius-sm); border: 1px solid var(--border-glass);">
+              <span style="font-size: 20px;">🥉</span>
+              <div style="flex: 1;">
+                <div style="font-weight: 600; font-size: 14px;">Omar A.</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Level 9 · Grammar Expert</div>
+              </div>
+              <div style="font-weight: 700; color: var(--text-secondary);">1,920 XP</div>
+            </div>
+            <div style="text-align: center; margin-top: 8px;">
+              <a href="leaderboard.html" style="font-size: 13px; color: var(--accent); text-decoration: none;">View Full Leaderboard →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+<script>
+/* ===== PARTICLES ===== */
+function initParticles() {
+  const container = document.getElementById('particles');
+  const particleCount = 25;
+  for (let i = 0; i < particleCount; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.width = (2 + Math.random() * 2) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+}
+
+/* ===== SIDEBAR TOGGLE ===== */
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('mobileOverlay');
+  const body = document.body;
+
+  sidebar.classList.toggle('visible');
+  overlay.classList.toggle('active');
+
+  if (window.innerWidth > 768) {
+    sidebar.classList.toggle('collapsed');
+    body.classList.toggle('sidebar-hidden');
+    body.classList.toggle('sidebar-visible');
+  }
+}
+
+/* ===== GRAMMAR TOPICS ===== */
+const grammarTopics = [
+  { icon: '⏰', title: 'Tenses', count: 35, color: 'rgba(56, 189, 248, 0.15)', progress: 0 },
+  { icon: '🔗', title: 'Conjunctions', count: 18, color: 'rgba(129, 140, 248, 0.15)', progress: 0 },
+  { icon: '📝', title: 'Word Order', count: 22, color: 'rgba(34, 197, 94, 0.15)', progress: 0 },
+  { icon: '❓', title: 'Question Forms', count: 15, color: 'rgba(245, 158, 11, 0.15)', progress: 0 },
+  { icon: '✍️', title: 'Punctuation', count: 12, color: 'rgba(239, 68, 68, 0.15)', progress: 0 },
+  { icon: '🔤', title: 'Capitalization', count: 10, color: 'rgba(168, 85, 247, 0.15)', progress: 0 },
+  { icon: '🔄', title: 'Passive Voice', count: 14, color: 'rgba(236, 72, 153, 0.15)', progress: 0 },
+  { icon: '🎯', title: 'Conditionals', count: 16, color: 'rgba(14, 165, 233, 0.15)', progress: 0 },
+  { icon: '👤', title: 'Pronouns', count: 12, color: 'rgba(99, 102, 241, 0.15)', progress: 0 },
+  { icon: '📏', title: 'Comparatives', count: 8, color: 'rgba(16, 185, 129, 0.15)', progress: 0 },
+  { icon: '📚', title: 'Vocabulary', count: 20, color: 'rgba(245, 158, 11, 0.15)', progress: 0 },
+  { icon: '🎭', title: 'Modals', count: 18, color: 'rgba(239, 68, 68, 0.15)', progress: 0 },
+];
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  grid.innerHTML = grammarTopics.map((topic, i) => `
+    <a href="grammar-practice.html?topic=${encodeURIComponent(topic.title)}" class="topic-card fade-in stagger-${Math.min(i + 1, 6)}">
+      <div class="topic-icon" style="background: ${topic.color}">${topic.icon}</div>
+      <div class="topic-title">${topic.title}</div>
+      <div class="topic-count">${topic.count} questions</div>
+      <div class="topic-progress">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: ${topic.progress}%"></div>
+        </div>
+      </div>
+    </a>
+  `).join('');
+}
+
+/* ===== INIT USER DATA ===== */
+function initUser() {
+  const name = localStorage.getItem('stepAI_name') || 'Guest';
+  const xp = parseInt(localStorage.getItem('stepAI_xp')) || 0;
+  const level = parseInt(localStorage.getItem('stepAI_level')) || 1;
+  const completed = parseInt(localStorage.getItem('stepAI_completed')) || 0;
+  const accuracy = parseInt(localStorage.getItem('stepAI_accuracy')) || 0;
+  const topics = parseInt(localStorage.getItem('stepAI_topics')) || 0;
+
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('xpLabel').textContent = xp + ' XP';
+  document.getElementById('levelLabel').textContent = 'LVL ' + level;
+
+  document.getElementById('statCompleted').textContent = completed;
+  document.getElementById('statGrammarAcc').textContent = accuracy + '%';
+  document.getElementById('statTopics').textContent = topics + ' / 12';
+
+  // Update topic progress from localStorage
+  grammarTopics.forEach(topic => {
+    const saved = localStorage.getItem('stepAI_topic_' + topic.title);
+    if (saved) topic.progress = parseInt(saved);
+  });
+  renderTopics();
+}
+
+/* ===== KEYBOARD SHORTCUTS ===== */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar.classList.contains('visible')) toggleSidebar();
+  }
+});
+
+/* ===== INIT ===== */
+initParticles();
+initUser();
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    document.getElementById('mobileOverlay').classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>

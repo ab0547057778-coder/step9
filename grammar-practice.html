@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>STEP AI – Grammar Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-primary: #030712;
+  --bg-secondary: #0f172a;
+  --bg-card: rgba(15, 23, 42, 0.75);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-hover: rgba(255, 255, 255, 0.15);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --accent-secondary: #818cf8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(56, 189, 248, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(129, 140, 248, 0.06), transparent);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse { 0% { opacity: 0.8; } 100% { opacity: 1; } }
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.sidebar.collapsed { width: var(--sidebar-collapsed); }
+
+.sidebar-header {
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.sidebar-logo-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.sidebar-header p {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .sidebar-header h2,
+.sidebar.collapsed .sidebar-header p,
+.sidebar.collapsed .sidebar-footer span,
+.sidebar.collapsed .sidebar-link span {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  white-space: nowrap;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
+  border-radius: 0 3px 3px 0;
+  transition: var(--transition);
+}
+
+.sidebar-link:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+.sidebar-link:hover::before { height: 60%; }
+
+.sidebar-link--active {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), transparent);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.sidebar-link--active::before { height: 60%; }
+
+.sidebar-link .icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-glass);
+  text-align: center;
+}
+
+.sidebar-footer span {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ===== SIDEBAR TOGGLE ===== */
+.sidebar-toggle {
+  position: fixed;
+  top: 20px;
+  left: calc(var(--sidebar-width) + 16px);
+  z-index: 101;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.sidebar-toggle:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  border-color: var(--border-glass-hover);
+}
+
+.sidebar.collapsed ~ .sidebar-toggle { left: calc(var(--sidebar-collapsed) + 16px); }
+
+/* ===== MAIN ===== */
+.main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: var(--transition);
+  padding: 24px 32px;
+}
+
+.sidebar.collapsed ~ .main { margin-left: var(--sidebar-collapsed); }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-title span {
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info { text-align: right; }
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.user-meta span:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.user-meta span:last-child {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-glass-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== CONTENT ===== */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-glass-hover);
+  box-shadow: var(--shadow-glow), var(--shadow);
+}
+
+.card--glass {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(129, 140, 248, 0.03));
+  border: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.card--glass h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card--glass .muted {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* ===== BUTTONS ===== */
+.primary-btn, .secondary-btn, .danger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  color: #000;
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.4);
+}
+
+.primary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-btn {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-glass-hover);
+  transform: translateY(-2px);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-btn.active {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: var(--accent);
+}
+
+.danger-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.danger-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  transform: translateY(-2px);
+}
+
+.small { padding: 8px 16px; font-size: 13px; }
+
+/* ===== SELECT ===== */
+select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+/* ===== OPTIONS ===== */
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+  transition: var(--transition);
+  margin-bottom: 10px;
+}
+
+.option-btn:hover:not(.option-btn--disabled) {
+  border-color: var(--accent);
+  background: #1e293b;
+  transform: translateX(4px);
+}
+
+.option-btn--correct {
+  border-color: var(--success) !important;
+  background: rgba(34, 197, 94, 0.1) !important;
+}
+
+.option-btn--wrong {
+  border-color: var(--danger) !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.option-btn--disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* ===== FEEDBACK ===== */
+.feedback {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  display: none;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback.correct-msg {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.feedback.wrong-msg {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.feedback.hint-msg {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+}
+
+/* ===== QUESTION ===== */
+.question-text {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.question-number {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+/* ===== TIMER ===== */
+.timer-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--bg-glass);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.timer-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.timer-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 36px;
+  text-align: center;
+}
+
+/* ===== SIDEBAR PANEL ===== */
+.sidebar-panel {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.panel-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.panel-card h4 {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.panel-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.panel-stat:last-child { border-bottom: none; }
+
+.panel-stat .label { font-size: 13px; color: var(--text-secondary); }
+.panel-stat .value { font-size: 18px; font-weight: 700; }
+
+/* ===== SESSION OVERLAY ===== */
+.session-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.session-overlay.active { display: flex; }
+
+.session-card {
+  background: var(--bg-card);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--border-glass);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.session-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.session-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.session-stat {
+  background: var(--bg-glass);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+}
+
+.session-stat .value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.session-stat .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .practice-layout {
+    flex-direction: column !important;
+  }
+  .sidebar-panel {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .sidebar-panel .panel-card { margin-bottom: 0; }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .sidebar.visible { transform: translateX(0); }
+  .sidebar.collapsed { transform: translateX(-100%); }
+  .main {
+    margin-left: 0 !important;
+    padding: 16px;
+  }
+  .sidebar-toggle {
+    left: 16px !important;
+    top: 16px;
+  }
+  .topbar {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .sidebar-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-glass-hover); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeInUp 0.6s ease forwards; }
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* ===== MOBILE OVERLAY ===== */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  backdrop-filter: blur(4px);
+}
+
+.mobile-overlay.active { display: block; }
+
+@media (max-width: 768px) {
+  .mobile-overlay.active { display: block; }
+}
+</style>
+<base target="_blank">
+</head>
+
+<body class="app app--grammar-practice fade-in">
+
+  <!-- Particles Background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR TOGGLE -->
+  <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-dot">🧠</div>
+      <div>
+        <h2>STEP AI</h2>
+        <p>Practice</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">
+        <span class="icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="grammar-home.html" class="sidebar-link">
+        <span class="icon">📘</span>
+        <span>Grammar</span>
+      </a>
+      <a href="grammar-quiz.html" class="sidebar-link">
+        <span class="icon">📝</span>
+        <span>Quiz</span>
+      </a>
+      <a href="grammar-practice.html" class="sidebar-link sidebar-link--active">
+        <span class="icon">🧠</span>
+        <span>Practice</span>
+      </a>
+      <a href="reading-home.html" class="sidebar-link">
+        <span class="icon">📖</span>
+        <span>Passages</span>
+      </a>
+      <a href="profile.html" class="sidebar-link">
+        <span class="icon">👤</span>
+        <span>Profile</span>
+      </a>
+      <a href="leaderboard.html" class="sidebar-link">
+        <span class="icon">🏆</span>
+        <span>Leaderboard</span>
+      </a>
+      <a href="achievements.html" class="sidebar-link">
+        <span class="icon">🎖️</span>
+        <span>Achievements</span>
+      </a>
+      <a href="settings.html" class="sidebar-link">
+        <span class="icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <footer class="sidebar-footer">
+      <span>Practice Mode V3</span>
+    </footer>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <div class="brand-title">STEP <span>AI</span></div>
+          <div class="brand-subtitle">Grammar Practice</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-info">
+          <div class="user-name" id="displayName">Guest</div>
+          <div class="user-meta">
+            <span id="levelLabel">LVL 1</span> ·
+            <span id="xpLabel">0 XP</span>
+          </div>
+        </div>
+        <a href="settings.html" class="icon-btn" title="Settings">⚙️</a>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="content">
+
+      <!-- HEADER -->
+      <section class="card card--glass fade-in">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div>
+            <h1>Targeted Practice</h1>
+            <p class="muted">Choose a topic, practice focused items, and earn XP. Adaptive difficulty adjusts to your performance.</p>
+          </div>
+          <div style="min-width:180px;text-align:right;">
+            <div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Session XP</div>
+            <div style="font-weight:700;font-size:24px;color:var(--warning);" id="sessionXP">0</div>
+            <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end;">
+              <button id="shuffleBtn" class="secondary-btn small">🔀 Shuffle</button>
+              <button id="endSessionBtn" class="danger-btn small">⏹ End</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLS -->
+      <section class="card fade-in stagger-1" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+        <div style="flex:1;min-width:220px;">
+          <label style="display:block;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Topic</label>
+          <select id="topicSelect">
+            <option value="all">All Topics</option>
+            <option value="tenses">⏰ Tenses</option>
+            <option value="prepositions">📍 Prepositions</option>
+            <option value="articles">📰 Articles</option>
+            <option value="pronouns">👤 Pronouns</option>
+            <option value="conditionals">🎯 Conditionals</option>
+            <option value="passive">🔄 Passive Voice</option>
+            <option value="modals">🎭 Modals</option>
+            <option value="wordorder">📝 Word Order</option>
+            <option value="punctuation">✍️ Punctuation</option>
+            <option value="capitalization">🔤 Capitalization</option>
+            <option value="comparatives">📏 Comparatives</option>
+            <option value="conjunctions">🔗 Conjunctions</option>
+          </select>
+        </div>
+
+        <div style="min-width:200px;">
+          <label style="display:block;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Difficulty</label>
+          <div style="display:flex;gap:6px;">
+            <button class="secondary-btn small difficulty-btn" data-diff="easy">Easy</button>
+            <button class="secondary-btn small difficulty-btn active" data-diff="medium">Medium</button>
+            <button class="secondary-btn small difficulty-btn" data-diff="hard">Hard</button>
+          </div>
+        </div>
+
+        <div style="min-width:180px;">
+          <label style="display:block;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Mode</label>
+          <div style="display:flex;gap:6px;">
+            <button id="timedModeBtn" class="secondary-btn small">⏱️ Timed</button>
+            <button id="practiceModeBtn" class="secondary-btn small active">📖 Practice</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE AREA -->
+      <div class="practice-layout" style="display:flex;gap:20px;align-items:flex-start;">
+
+        <div style="flex:1;min-width:0;">
+          <section class="card fade-in stagger-2">
+            <div class="question-number" id="qNum">Select a topic and press Start</div>
+            <div class="question-text" id="practiceQuestion">Choose your settings above and click Start to begin practicing.</div>
+
+            <div id="timerContainer" style="display:none;">
+              <div class="timer-container">
+                <span>⏱️</span>
+                <div class="timer-bar-bg">
+                  <div class="timer-bar-fill" id="timerBarFill" style="width:100%"></div>
+                </div>
+                <div class="timer-text" id="timerText">30</div>
+              </div>
+            </div>
+
+            <div id="practiceOptions" style="margin-top:12px;"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+              <button id="startPracticeBtn" class="primary-btn">▶️ Start Session</button>
+              <button id="nextPracticeBtn" class="secondary-btn" disabled>Next →</button>
+              <button id="hintBtn" class="secondary-btn" disabled>💡 Hint</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- SIDEBAR PANEL -->
+        <div class="sidebar-panel">
+          <div class="panel-card">
+            <h4>📊 Session Stats</h4>
+            <div class="panel-stat">
+              <span class="label">Correct</span>
+              <span class="value" style="color:var(--success);" id="practiceCorrect">0</span>
+            </div>
+            <div class="panel-stat">
+              <span class="label">Wrong</span>
+              <span class="value" style="color:var(--danger);" id="practiceWrong">0</span>
+            </div>
+            <div class="panel-stat">
+              <span class="label">Skipped</span>
+              <span class="value" style="color:var(--warning);" id="practiceSkipped">0</span>
+            </div>
+            <div class="panel-stat">
+              <span class="label">Accuracy</span>
+              <span class="value" style="color:var(--accent);" id="practiceAccuracy">0%</span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h4>⚡ Adaptive Level</h4>
+            <div class="panel-stat">
+              <span class="label">Current Difficulty</span>
+              <span class="value" id="adaptiveLevel" style="color:var(--warning);">Balanced</span>
+            </div>
+            <div class="panel-stat">
+              <span class="label">Session Time</span>
+              <span class="value" id="sessionTimer">00:00</span>
+            </div>
+            <div class="panel-stat">
+              <span class="label">Questions Done</span>
+              <span class="value" id="questionsDone">0</span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h4>💡 Tips</h4>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+              Use hints sparingly — they reduce XP reward by 50%.<br><br>
+              Practice mode gives instant feedback. Timed mode adds pressure and bonus XP.<br><br>
+              Press <strong>1-4</strong> to select options quickly.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <section class="card fade-in stagger-3" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Quick Links</div>
+          <div style="font-size:14px;">Practice daily to maintain your streak and climb the leaderboard!</div>
+        </div>
+        <a href="grammar-home.html" class="secondary-btn small">← Back to Grammar Hub</a>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- SESSION OVERLAY -->
+  <div class="session-overlay" id="sessionOverlay">
+    <div class="session-card">
+      <h2>🎉 Session Complete!</h2>
+      <p style="color:var(--text-secondary);margin-bottom:20px;">Here's how you performed:</p>
+      <div class="session-grid">
+        <div class="session-stat">
+          <div class="value" style="color:var(--success);" id="endCorrect">0</div>
+          <div class="label">Correct</div>
+        </div>
+        <div class="session-stat">
+          <div class="value" style="color:var(--danger);" id="endWrong">0</div>
+          <div class="label">Wrong</div>
+        </div>
+        <div class="session-stat">
+          <div class="value" style="color:var(--warning);" id="endAccuracy">0%</div>
+          <div class="label">Accuracy</div>
+        </div>
+        <div class="session-stat">
+          <div class="value" style="color:var(--accent);" id="endXP">0</div>
+          <div class="label">XP Earned</div>
+        </div>
+      </div>
+      <div style="margin:20px 0;padding:16px;background:var(--bg-glass);border-radius:var(--radius-sm);">
+        <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">Session Duration</div>
+        <div style="font-size:28px;font-weight:700;" id="endTime">00:00</div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;">
+        <button class="primary-btn" onclick="restartSession()">🔄 New Session</button>
+        <a href="grammar-home.html" class="secondary-btn">← Grammar Hub</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ===== PARTICLES ===== */
+function initParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.width = (2 + Math.random() * 2) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+}
+
+/* ===== SIDEBAR TOGGLE ===== */
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('mobileOverlay');
+  const body = document.body;
+
+  sidebar.classList.toggle('visible');
+  overlay.classList.toggle('active');
+
+  if (window.innerWidth > 768) {
+    sidebar.classList.toggle('collapsed');
+    body.classList.toggle('sidebar-hidden');
+    body.classList.toggle('sidebar-visible');
+  }
+}
+
+/* ===== EMBEDDED QUESTIONS DATA ===== */
+const PRACTICE_ITEMS = [
+  { id: 'p1', topic: 'tenses', difficulty: 'easy', text: 'She ____ to school every day.', options: ['go', 'goes', 'going', 'gone'], correctIndex: 1, hint: 'Third person singular uses -es', xp: 6 },
+  { id: 'p2', topic: 'prepositions', difficulty: 'easy', text: 'The cat is ____ the table.', options: ['in', 'on', 'at', 'by'], correctIndex: 1, hint: 'Use "on" for surfaces', xp: 6 },
+  { id: 'p3', topic: 'articles', difficulty: 'medium', text: 'I saw ____ elephant at the zoo.', options: ['a', 'an', 'the', 'no article'], correctIndex: 1, hint: '"Elephant" starts with a vowel sound', xp: 8 },
+  { id: 'p4', topic: 'conditionals', difficulty: 'hard', text: 'If I ____ you, I would apologize.', options: ['am', 'were', 'was', 'be'], correctIndex: 1, hint: 'Subjunctive mood uses "were"', xp: 12 },
+  { id: 'p5', topic: 'pronouns', difficulty: 'medium', text: 'This is the person ____ helped me.', options: ['who', 'whom', 'which', 'that'], correctIndex: 0, hint: 'Use "who" for subject relative clauses', xp: 8 },
+  { id: 'p6', topic: 'tenses', difficulty: 'medium', text: 'By this time next week, I ____ on a beach.', options: ['relax', 'will relax', 'am relaxing', 'will be relaxing'], correctIndex: 3, hint: 'Future continuous for ongoing future action', xp: 10 },
+  { id: 'p7', topic: 'passive', difficulty: 'medium', text: 'The cake ____ by the children.', options: ['eaten', 'was eaten', 'is eating', 'had eaten'], correctIndex: 1, hint: 'Past passive: was/were + past participle', xp: 10 },
+  { id: 'p8', topic: 'modals', difficulty: 'easy', text: 'You ____ finish your homework before playing.', options: ['must', 'can', 'may', 'might'], correctIndex: 0, hint: '"Must" expresses strong obligation', xp: 6 },
+  { id: 'p9', topic: 'wordorder', difficulty: 'hard', text: 'Which sentence has correct word order?', options: ['He goes usually to school.', 'He usually goes to school.', 'Usually he goes to school.', 'Goes he usually to school.'], correctIndex: 1, hint: 'Adverbs of frequency go before the main verb', xp: 12 },
+  { id: 'p10', topic: 'punctuation', difficulty: 'medium', text: 'Which punctuation is correct?', options: ['Hello, how are you.', 'Hello how are you?', 'Hello, how are you?', 'Hello how are you.'], correctIndex: 2, hint: 'Comma after greeting, question mark at end', xp: 8 },
+  { id: 'p11', topic: 'capitalization', difficulty: 'easy', text: 'Which is capitalized correctly?', options: ['i live in london.', 'I live in London.', 'i live in London.', 'I live in london.'], correctIndex: 1, hint: 'Capitalize "I" and proper nouns', xp: 6 },
+  { id: 'p12', topic: 'comparatives', difficulty: 'medium', text: 'This book is ____ than that one.', options: ['more interesting', 'interestinger', 'most interesting', 'interesting'], correctIndex: 0, hint: 'Long adjectives use "more" for comparative', xp: 8 },
+  { id: 'p13', topic: 'conjunctions', difficulty: 'easy', text: 'I like tea ____ I don\'t like coffee.', options: ['and', 'but', 'or', 'so'], correctIndex: 1, hint: '"But" shows contrast', xp: 6 },
+  { id: 'p14', topic: 'tenses', difficulty: 'hard', text: 'If she ____ earlier, she would have caught the bus.', options: ['left', 'had left', 'has left', 'would leave'], correctIndex: 1, hint: 'Third conditional: If + past perfect, would have + past participle', xp: 12 },
+  { id: 'p15', topic: 'pronouns', difficulty: 'easy', text: 'Please give the book to ____.', options: ['I', 'me', 'my', 'mine'], correctIndex: 1, hint: 'Object pronoun after preposition "to"', xp: 6 },
+  { id: 'p16', topic: 'modals', difficulty: 'medium', text: 'You ____ smoke in the hospital.', options: ['mustn\'t', 'don\'t have to', 'needn\'t', 'shouldn\'t'], correctIndex: 0, hint: '"Mustn\'t" = prohibition', xp: 10 },
+  { id: 'p17', topic: 'articles', difficulty: 'hard', text: '____ Sahara is the largest hot desert.', options: ['A', 'An', 'The', 'No article'], correctIndex: 2, hint: 'Use "the" with unique geographical features', xp: 12 },
+  { id: 'p18', topic: 'passive', difficulty: 'hard', text: 'The report ____ by tomorrow.', options: ['will finish', 'will be finished', 'is finishing', 'finishes'], correctIndex: 1, hint: 'Future passive: will be + past participle', xp: 12 },
+  { id: 'p19', topic: 'conditionals', difficulty: 'easy', text: 'If it rains, I ____ take an umbrella.', options: ['will', 'would', 'can', 'should'], correctIndex: 0, hint: 'First conditional: If + present, will + verb', xp: 6 },
+  { id: 'p20', topic: 'prepositions', difficulty: 'medium', text: 'I will meet you ____ Monday.', options: ['in', 'on', 'at', 'by'], correctIndex: 1, hint: 'Use "on" for days of the week', xp: 8 }
+];
+
+/* ===== STATE ===== */
+let pool = [];
+let current = null;
+let sessionXP = 0;
+let correct = 0;
+let wrong = 0;
+let skipped = 0;
+let sessionSeconds = 0;
+let sessionTimerInterval = null;
+let questionTimer = null;
+let timedMode = false;
+let hintUsed = false;
+let questionTime = 30;
+let maxQuestionTime = 30;
+let sessionActive = false;
+let currentTopic = 'all';
+let currentDifficulty = 'medium';
+
+/* ===== ELEMENTS ===== */
+const topicSelect = document.getElementById('topicSelect');
+const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+const startBtn = document.getElementById('startPracticeBtn');
+const nextBtn = document.getElementById('nextPracticeBtn');
+const hintBtn = document.getElementById('hintBtn');
+const practiceQuestionEl = document.getElementById('practiceQuestion');
+const practiceOptionsEl = document.getElementById('practiceOptions');
+const sessionXPEl = document.getElementById('sessionXP');
+const practiceCorrectEl = document.getElementById('practiceCorrect');
+const practiceWrongEl = document.getElementById('practiceWrong');
+const practiceSkippedEl = document.getElementById('practiceSkipped');
+const practiceAccuracyEl = document.getElementById('practiceAccuracy');
+const adaptiveLevelEl = document.getElementById('adaptiveLevel');
+const sessionTimerEl = document.getElementById('sessionTimer');
+const questionsDoneEl = document.getElementById('questionsDone');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const endSessionBtn = document.getElementById('endSessionBtn');
+const timedModeBtn = document.getElementById('timedModeBtn');
+const practiceModeBtn = document.getElementById('practiceModeBtn');
+const qNumEl = document.getElementById('qNum');
+const feedbackEl = document.getElementById('feedback');
+const timerContainer = document.getElementById('timerContainer');
+const timerBarFill = document.getElementById('timerBarFill');
+const timerText = document.getElementById('timerText');
+
+/* ===== FILTER POOL ===== */
+function filterPool() {
+  const topic = topicSelect.value;
+  const diff = currentDifficulty;
+  pool = PRACTICE_ITEMS.filter(item => {
+    const topicMatch = (topic === 'all') || (item.topic === topic);
+    const diffMatch = (diff === 'all') || (item.difficulty === diff);
+    return topicMatch && diffMatch;
+  });
+  if (!pool.length) pool = PRACTICE_ITEMS.slice();
+}
+
+/* ===== PICK NEXT ===== */
+function pickNext() {
+  if (!pool.length) filterPool();
+  const idx = Math.floor(Math.random() * pool.length);
+  return pool[idx];
+}
+
+/* ===== RENDER ITEM ===== */
+function renderItem(item) {
+  current = item;
+  hintUsed = false;
+  feedbackEl.style.display = 'none';
+  feedbackEl.className = 'feedback';
+  nextBtn.disabled = true;
+  hintBtn.disabled = false;
+
+  qNumEl.innerText = 'Question ' + (correct + wrong + skipped + 1);
+  practiceQuestionEl.textContent = item.text;
+  practiceOptionsEl.innerHTML = '';
+
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.type = 'button';
+    btn.innerHTML = '<span style="width:28px;height:28px;border-radius:6px;background:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#94a3b8;flex-shrink:0;">' + String.fromCharCode(65 + i) + '</span><span>' + opt + '</span>';
+    btn.setAttribute('data-index', String(i));
+    btn.addEventListener('click', () => handlePracticeChoice(i, btn));
+    practiceOptionsEl.appendChild(btn);
+  });
+
+  adaptiveLevelEl.textContent = item.difficulty.charAt(0).toUpperCase() + item.difficulty.slice(1);
+  adaptiveLevelEl.style.color = item.difficulty === 'easy' ? 'var(--success)' : item.difficulty === 'hard' ? 'var(--danger)' : 'var(--warning)';
+
+  questionsDoneEl.textContent = correct + wrong + skipped;
+
+  if (timedMode) {
+    startQuestionTimer();
+  } else {
+    timerContainer.style.display = 'none';
+    stopQuestionTimer();
+  }
+}
+
+/* ===== QUESTION TIMER ===== */
+function startQuestionTimer() {
+  stopQuestionTimer();
+  questionTime = maxQuestionTime;
+  timerContainer.style.display = 'block';
+  updateQuestionTimerDisplay();
+
+  questionTimer = setInterval(() => {
+    questionTime--;
+    updateQuestionTimerDisplay();
+    if (questionTime <= 0) {
+      stopQuestionTimer();
+      handleTimeout();
+    }
+  }, 1000);
+}
+
+function stopQuestionTimer() {
+  clearInterval(questionTimer);
+}
+
+function updateQuestionTimerDisplay() {
+  timerText.textContent = questionTime;
+  const pct = (questionTime / maxQuestionTime) * 100;
+  timerBarFill.style.width = pct + '%';
+  timerText.classList.remove('warning', 'danger');
+  if (questionTime <= 5) timerText.style.color = 'var(--danger)';
+  else if (questionTime <= 10) timerText.style.color = 'var(--warning)';
+  else timerText.style.color = 'var(--accent)';
+}
+
+function handleTimeout() {
+  if (!current) return;
+  skipped++;
+  const btns = practiceOptionsEl.querySelectorAll('.option-btn');
+  btns.forEach((b, idx) => {
+    b.classList.add('option-btn--disabled');
+    if (idx === current.correctIndex) b.classList.add('option-btn--correct');
+  });
+
+  feedbackEl.style.display = 'block';
+  feedbackEl.className = 'feedback wrong-msg';
+  feedbackEl.innerHTML = '⏰ Time\'s up! The correct answer was: <strong>' + current.options[current.correctIndex] + '</strong>';
+
+  updateStats();
+  nextBtn.disabled = false;
+  hintBtn.disabled = true;
+}
+
+/* ===== HANDLE CHOICE ===== */
+function handlePracticeChoice(selectedIndex, btn) {
+  if (!current) return;
+  stopQuestionTimer();
+
+  const btns = practiceOptionsEl.querySelectorAll('.option-btn');
+  btns.forEach(c => c.classList.add('option-btn--disabled'));
+  const correctIndex = current.correctIndex;
+
+  if (selectedIndex === correctIndex) {
+    btn.classList.add('option-btn--correct');
+    const reward = hintUsed ? Math.max(1, Math.round(current.xp * 0.5)) : current.xp;
+    const timedBonus = timedMode ? Math.round(reward * 0.3) : 0;
+    const totalReward = reward + timedBonus;
+    sessionXP += totalReward;
+    sessionXPEl.textContent = sessionXP;
+    correct++;
+
+    feedbackEl.style.display = 'block';
+    feedbackEl.className = 'feedback correct-msg';
+    feedbackEl.innerHTML = '✅ Correct! +' + totalReward + ' XP' + (timedBonus > 0 ? ' (Timed bonus!)' : '') + (hintUsed ? ' (Hint used)' : '');
+  } else {
+    btn.classList.add('option-btn--wrong');
+    const correctBtn = btns[correctIndex];
+    if (correctBtn) correctBtn.classList.add('option-btn--correct');
+    wrong++;
+
+    feedbackEl.style.display = 'block';
+    feedbackEl.className = 'feedback wrong-msg';
+    feedbackEl.innerHTML = '❌ Wrong! The correct answer was: <strong>' + current.options[correctIndex] + '</strong>';
+  }
+
+  updateStats();
+  nextBtn.disabled = false;
+  hintBtn.disabled = true;
+}
+
+/* ===== UPDATE STATS ===== */
+function updateStats() {
+  practiceCorrectEl.textContent = correct;
+  practiceWrongEl.textContent = wrong;
+  practiceSkippedEl.textContent = skipped;
+  const total = correct + wrong;
+  const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+  practiceAccuracyEl.textContent = accuracy + '%';
+  questionsDoneEl.textContent = correct + wrong + skipped;
+
+  // Adaptive difficulty adjustment
+  if (correct >= 3 && wrong === 0 && currentDifficulty !== 'hard') {
+    currentDifficulty = 'hard';
+    adaptiveLevelEl.textContent = 'Hard (Auto)';
+    adaptiveLevelEl.style.color = 'var(--danger)';
+    filterPool();
+  } else if (wrong >= 3 && correct === 0 && currentDifficulty !== 'easy') {
+    currentDifficulty = 'easy';
+    adaptiveLevelEl.textContent = 'Easy (Auto)';
+    adaptiveLevelEl.style.color = 'var(--success)';
+    filterPool();
+  }
+}
+
+/* ===== START SESSION ===== */
+function startSession() {
+  filterPool();
+  sessionXP = 0;
+  correct = 0;
+  wrong = 0;
+  skipped = 0;
+  sessionSeconds = 0;
+  sessionActive = true;
+  sessionXPEl.textContent = '0';
+  practiceCorrectEl.textContent = '0';
+  practiceWrongEl.textContent = '0';
+  practiceSkippedEl.textContent = '0';
+  practiceAccuracyEl.textContent = '0%';
+  questionsDoneEl.textContent = '0';
+
+  if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+  sessionTimerInterval = setInterval(() => {
+    sessionSeconds++;
+    const mm = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+    const ss = String(sessionSeconds % 60).padStart(2, '0');
+    sessionTimerEl.textContent = mm + ':' + ss;
+  }, 1000);
+
+  startBtn.textContent = '⏹ Stop Session';
+  startBtn.classList.remove('primary-btn');
+  startBtn.classList.add('danger-btn');
+  startBtn.onclick = endSession;
+
+  const item = pickNext();
+  renderItem(item);
+}
+
+/* ===== END SESSION ===== */
+function endSession() {
+  sessionActive = false;
+  if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+  stopQuestionTimer();
+
+  const total = correct + wrong;
+  const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  // Save to localStorage
+  const prevXP = parseInt(localStorage.getItem('stepAI_xp')) || 0;
+  localStorage.setItem('stepAI_xp', prevXP + sessionXP);
+  localStorage.setItem('stepAI_level', Math.floor((prevXP + sessionXP) / 100) + 1);
+
+  // Show overlay
+  document.getElementById('endCorrect').textContent = correct;
+  document.getElementById('endWrong').textContent = wrong;
+  document.getElementById('endAccuracy').textContent = accuracy + '%';
+  document.getElementById('endXP').textContent = sessionXP;
+  const mm = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
+  const ss = String(sessionSeconds % 60).padStart(2, '0');
+  document.getElementById('endTime').textContent = mm + ':' + ss;
+  document.getElementById('sessionOverlay').classList.add('active');
+}
+
+function restartSession() {
+  document.getElementById('sessionOverlay').classList.remove('active');
+  practiceQuestionEl.textContent = 'Choose your settings above and click Start to begin practicing.';
+  qNumEl.textContent = 'Select a topic and press Start';
+  practiceOptionsEl.innerHTML = '';
+  feedbackEl.style.display = 'none';
+  timerContainer.style.display = 'none';
+
+  startBtn.textContent = '▶️ Start Session';
+  startBtn.classList.remove('danger-btn');
+  startBtn.classList.add('primary-btn');
+  startBtn.onclick = startSession;
+
+  nextBtn.disabled = true;
+  hintBtn.disabled = true;
+}
+
+/* ===== EVENT BINDINGS ===== */
+startBtn.addEventListener('click', startSession);
+
+nextBtn.addEventListener('click', () => {
+  if (!sessionActive) return;
+  const item = pickNext();
+  renderItem(item);
+});
+
+hintBtn.addEventListener('click', () => {
+  if (!current) return;
+  hintUsed = true;
+  feedbackEl.style.display = 'block';
+  feedbackEl.className = 'feedback hint-msg';
+  feedbackEl.innerHTML = '💡 Hint: ' + current.hint + '<br><small>Hint used — XP reward reduced by 50%</small>';
+});
+
+shuffleBtn.addEventListener('click', () => {
+  pool = pool.sort(() => Math.random() - 0.5);
+  if (sessionActive) {
+    feedbackEl.style.display = 'block';
+    feedbackEl.className = 'feedback hint-msg';
+    feedbackEl.textContent = '🔀 Questions shuffled!';
+  }
+});
+
+endSessionBtn.addEventListener('click', () => {
+  if (sessionActive) endSession();
+});
+
+difficultyBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    difficultyBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentDifficulty = btn.dataset.diff;
+    filterPool();
+  });
+});
+
+timedModeBtn.addEventListener('click', () => {
+  timedMode = true;
+  timedModeBtn.classList.add('active');
+  practiceModeBtn.classList.remove('active');
+  if (sessionActive && current) startQuestionTimer();
+});
+
+practiceModeBtn.addEventListener('click', () => {
+  timedMode = false;
+  timedModeBtn.classList.remove('active');
+  practiceModeBtn.classList.add('active');
+  stopQuestionTimer();
+  timerContainer.style.display = 'none';
+});
+
+topicSelect.addEventListener('change', () => {
+  currentTopic = topicSelect.value;
+  filterPool();
+});
+
+/* ===== KEYBOARD ===== */
+document.addEventListener('keydown', (e) => {
+  if (!current || !sessionActive) return;
+  if (['1','2','3','4'].includes(e.key)) {
+    const idx = parseInt(e.key, 10) - 1;
+    const btn = practiceOptionsEl.children[idx];
+    if (btn && !btn.classList.contains('option-btn--disabled')) {
+      btn.click();
+    }
+  }
+  if (e.key === 'Enter' && !nextBtn.disabled) {
+    nextBtn.click();
+  }
+});
+
+/* ===== INIT USER ===== */
+function initUser() {
+  const name = localStorage.getItem('stepAI_name') || 'Guest';
+  const xp = parseInt(localStorage.getItem('stepAI_xp')) || 0;
+  const level = parseInt(localStorage.getItem('stepAI_level')) || 1;
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('xpLabel').textContent = xp + ' XP';
+  document.getElementById('levelLabel').textContent = 'LVL ' + level;
+}
+
+/* ===== INIT ===== */
+initParticles();
+initUser();
+filterPool();
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    document.getElementById('mobileOverlay').classList.remove('active');
+  }
+});
+
+// Check URL params for topic
+const urlParams = new URLSearchParams(window.location.search);
+const topicParam = urlParams.get('topic');
+if (topicParam) {
+  const opt = Array.from(topicSelect.options).find(o => o.text.includes(topicParam));
+  if (opt) {
+    topicSelect.value = opt.value;
+    currentTopic = opt.value;
+    filterPool();
+  }
+}
+</script>
+
+</body>
+</html>

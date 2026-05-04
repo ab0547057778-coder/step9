@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>STEP AI – Passage 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.app--reading {
+      background:
+        radial-gradient(circle at top, #020617 0, #000 45%, #000 100%),
+        radial-gradient(circle at bottom, #0b1120 0, #000 55%, #000 100%);
+      overflow-x: hidden;
+    }
+
+    /* PASSAGE BOX (Improved VisionOS Style) */
+    .passage-box {
+      padding: 24px;
+      border-radius: 20px;
+      background: rgba(15,23,42,0.75);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148,163,184,0.25);
+      line-height: 1.75;
+      font-size: 1.05rem;
+      max-height: 260px;
+      overflow-y: auto;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    /* QUESTION BLOCK */
+    .question-block {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.25);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .question-label {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+    }
+
+    /* OPTIONS */
+    .option-btn {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      text-align: left;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .option-btn:hover {
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      background: rgba(22,163,74,0.25);
+      border-color: #22c55e;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239,68,68,0.25);
+      border-color: #ef4444;
+    }
+
+    /* NAV BUTTONS */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body class="app app--reading fade-in">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar sidebar--global fade-in">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-dot"></div>
+        <div>
+          <h2>STEP AI</h2>
+          <p>Passage 1</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">🏠 Home</a>
+        <a href="reading-home.html" class="sidebar-link sidebar-link--active">📖 Passages</a>
+        <a href="grammar-home.html" class="sidebar-link">📘 Grammar</a>
+        <a href="grammar-quiz.html" class="sidebar-link">📝 Quiz</a>
+        <a href="grammar-practice.html" class="sidebar-link">🧠 Practice</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile</a>
+        <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Reading • XP Mode</span>
+      </footer>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main main--with-sidebar fade-in">
+
+      <!-- TOPBAR -->
+      <header class="topbar fade-in">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <div class="brand-title">STEP <span>AI</span></div>
+            <div class="brand-subtitle">Reading Passage 1</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-info">
+            <div class="user-name" id="displayName">Guest</div>
+            <div class="user-meta">
+              <span id="levelLabel">LVL 1</span> ·
+              <span id="xpLabel">0 XP</span>
+            </div>
+          </div>
+          <a href="settings.html" class="icon-btn">⚙️</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content fade-in">
+
+        <!-- PASSAGE -->
+        <section class="card card--glass fade-in">
+          <h1 style="margin-bottom:6px;">Passage 1</h1>
+          <p class="muted" style="margin-bottom:14px;">Read the passage carefully, then answer the questions below.</p>
+
+          <div class="passage-box fade-in">
+            <p><strong>(1)</strong> Sarah had always enjoyed visiting her grandmother’s house. It was a small place,
+            but it felt warm and peaceful.</p>
+
+            <p><strong>(2)</strong> Every afternoon, sunlight passed through the old wooden windows, filling the living
+            room with a soft golden glow.</p>
+
+            <p><strong>(3)</strong> Sarah often sat near the window, reading stories while her grandmother prepared tea
+            in the kitchen.</p>
+          </div>
+        </section>
+
+        <!-- QUESTIONS -->
+        <section class="card fade-in">
+
+          <!-- Q1 -->
+          <div class="question-block passage-question" data-correct-index="1">
+            <div class="question-label">1. What word best describes the grandmother’s house?</div>
+            <button class="option-btn">Large</button>
+            <button class="option-btn">Peaceful</button>
+            <button class="option-btn">Dark</button>
+            <button class="option-btn">Modern</button>
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-block passage-question" data-correct-index="0">
+            <div class="question-label">2. Where did Sarah usually sit?</div>
+            <button class="option-btn">Near the window</button>
+            <button class="option-btn">In the kitchen</button>
+            <button class="option-btn">In the garden</button>
+            <button class="option-btn">On the balcony</button>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-block passage-question" data-correct-index="2">
+            <div class="question-label">3. What filled the living room every afternoon?</div>
+            <button class="option-btn">Cold air</button>
+            <button class="option-btn">Strong wind</button>
+            <button class="option-btn">Golden sunlight</button>
+            <button class="option-btn">Rain</button>
+          </div>
+
+          <div class="nav-row">
+            <button id="prevPassageBtn" class="secondary-btn small">Previous</button>
+            <button id="nextPassageBtn" class="primary-btn small">Next</button>
+          </div>
+
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+function toggleSidebar() {
+  const sidebar = document.querySelector(".sidebar");
+  const body = document.body;
+
+  sidebar.classList.toggle("visible");
+
+  if (sidebar.classList.contains("visible")) {
+    body.classList.remove("sidebar-hidden");
+    body.classList.add("sidebar-visible");
+  } else {
+    body.classList.remove("sidebar-visible");
+    body.classList.add("sidebar-hidden");
+  }
+}
+  </script>
+
+</body>
+</html>
